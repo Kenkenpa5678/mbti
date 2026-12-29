@@ -52,7 +52,7 @@ body {
 
 .app-shell {
   width: 100%;
-  max-width: 470px;
+  max-width: 480px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -90,8 +90,8 @@ body {
 }
 
 .band-kicker {
-  font-size: 0.66rem;
-  letter-spacing: 0.14em;
+  font-size: 0.64rem;
+  letter-spacing: 0.13em;
   font-weight: bold;
   color: #f8e5ba;
 }
@@ -115,7 +115,7 @@ body {
   background: radial-gradient(circle at 30% 15%, #ffffff 0%, var(--mirror-surface) 58%, #f4ece0 100%);
   border: 2px solid var(--gold);
   border-radius: 36px;
-  padding: 22px 18px 24px;
+  padding: 22px 16px 24px;
   box-shadow: inset 0 2px 12px rgba(155, 118, 72, 0.14);
 }
 
@@ -208,7 +208,7 @@ body {
 }
 
 .description {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   margin-bottom: 14px;
   color: var(--ink);
 }
@@ -222,7 +222,7 @@ body {
 }
 
 .meta-pill {
-  font-size: 0.72rem;
+  font-size: 0.71rem;
   font-weight: bold;
   color: var(--tag-text);
   background: var(--tag-bg);
@@ -291,7 +291,7 @@ body {
 
 .question-card {
   width: 100%;
-  min-height: 112px;
+  min-height: 120px;
   padding: 16px 14px;
   margin-bottom: 14px;
   border-radius: 18px;
@@ -303,16 +303,16 @@ body {
 }
 
 .question-text {
-  font-size: 1rem;
-  line-height: 1.5;
+  font-size: 0.96rem;
+  line-height: 1.55;
   color: var(--ink);
 }
 
 .question-text-en {
   margin-top: 8px;
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--ink-sub);
-  line-height: 1.4;
+  line-height: 1.42;
 }
 
 .likert-list {
@@ -557,9 +557,10 @@ body {
   color: var(--ink-sub);
 }
 
+/* 相棒ポケモンカード */
 .partner-card {
   width: 100%;
-  padding: 14px 14px 12px;
+  padding: 14px 12px 12px;
   border-radius: 22px;
   background: #ffffff;
   border: 2px solid var(--gold-light);
@@ -588,8 +589,8 @@ body {
 }
 
 .result-art-frame {
-  width: 168px;
-  height: 168px;
+  width: 162px;
+  height: 162px;
   margin: 0 auto 8px;
   border-radius: 50%;
   padding: 12px;
@@ -728,6 +729,171 @@ body {
   background: var(--gold);
 }
 
+/* GBLオススメ構築カード */
+.gbl-card {
+  width: 100%;
+  padding: 14px 10px 12px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #f3f8fc 0%, #eef5f9 100%);
+  border: 2px solid #b6cde0;
+  box-shadow: 0 4px 12px rgba(45, 78, 108, 0.08);
+  margin-bottom: 12px;
+}
+
+.gbl-heading {
+  font-size: 0.84rem;
+  font-weight: bold;
+  color: #244b6d;
+  line-height: 1.3;
+}
+
+.gbl-subtitle {
+  font-size: 0.7rem;
+  font-weight: bold;
+  color: #54738e;
+  margin: 3px 0 10px;
+}
+
+.gbl-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.gbl-slot {
+  background: #ffffff;
+  border: 1.5px solid #cde0ee;
+  border-radius: 14px;
+  padding: 7px 4px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.gbl-role {
+  font-size: 0.64rem;
+  font-weight: bold;
+  padding: 2px 7px;
+  border-radius: 999px;
+  line-height: 1.25;
+}
+
+.gbl-role.role-lead {
+  background: #fbeae7;
+  color: #8f2d23;
+  border: 1px solid #e6b8b1;
+}
+
+.gbl-role.role-swap {
+  background: #e8f3fb;
+  color: #225a82;
+  border: 1px solid #b3d2ea;
+}
+
+.gbl-role.role-closer {
+  background: #f0ebf9;
+  color: #573d88;
+  border: 1px solid #cebee8;
+}
+
+.gbl-art-wrap {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #ffffff 48%, #f1f5f8 100%);
+  margin: 2px 0;
+}
+
+.gbl-art-wrap.is-shadow {
+  background: radial-gradient(circle, #ffffff 30%, #e5cdf5 76%, #be91df 100%);
+  box-shadow: 0 0 10px rgba(139, 68, 179, 0.32);
+}
+
+.gbl-art-wrap.is-mega {
+  background: conic-gradient(from 0deg, #ffdee9, #fdf1b8, #c7f0db, #cde7ff, #e7d1ff, #ffdee9);
+  padding: 3px;
+}
+
+.gbl-art-wrap.is-mega img {
+  background: #ffffff;
+  border-radius: 50%;
+  padding: 3px;
+}
+
+.gbl-art-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.gbl-poke-name {
+  font-size: 0.72rem;
+  font-weight: bold;
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.gbl-badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 1px;
+}
+
+.gbl-mini-badge {
+  font-size: 0.58rem;
+  font-weight: bold;
+  padding: 1px 5px;
+  border-radius: 999px;
+  line-height: 1.25;
+}
+
+.gbl-mini-badge.shadow {
+  background: #f3e5fa;
+  color: #6c2b90;
+  border: 1px solid #d2ace8;
+}
+
+.gbl-mini-badge.mega {
+  background: linear-gradient(90deg, #ffeaf0, #eef6ff);
+  color: #823462;
+  border: 1px solid #dfc1d7;
+}
+
+.gbl-mini-badge.move {
+  background: #ece8e4;
+  color: #42362f;
+  border: 1px solid #cfc4ba;
+}
+
+.gbl-synergy {
+  font-size: 0.78rem;
+  color: #253d52;
+  line-height: 1.5;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.72);
+  border-radius: 12px;
+  padding: 8px 10px;
+}
+
+.gbl-synergy-en {
+  font-size: 0.7rem;
+  color: #546d82;
+  line-height: 1.4;
+  text-align: left;
+  margin-top: 5px;
+  padding: 0 4px;
+}
+
+/* セクションカード */
 .result-section-box {
   width: 100%;
   padding: 12px 14px;
@@ -948,12 +1114,12 @@ body {
 
 .directory-title {
   font-family: "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   color: var(--ball-red-dark);
 }
 
 .directory-note {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   color: var(--ink-sub);
   margin: 4px 0 12px;
 }
@@ -969,7 +1135,7 @@ body {
   border: 1.5px solid #dfd0ba;
   background: #ffffff;
   border-radius: 16px;
-  padding: 10px 8px;
+  padding: 10px 6px;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -984,8 +1150,8 @@ body {
 }
 
 .dir-card img {
-  width: 64px;
-  height: 64px;
+  width: 60px;
+  height: 60px;
   object-fit: contain;
   margin-bottom: 4px;
 }
@@ -998,14 +1164,15 @@ body {
 }
 
 .dir-title {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: bold;
   color: var(--ink);
 }
 
 .dir-poke {
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   color: var(--ink-sub);
+  margin-top: 2px;
 }
 
 .app-footer {
@@ -1017,10 +1184,10 @@ body {
   opacity: 0.85;
 }
 
-@media (max-width: 380px) {
+@media (max-width: 390px) {
   .mirror-inner {
     margin: 22px 10px 0;
-    padding: 18px 12px 20px;
+    padding: 18px 10px 20px;
     border-radius: 30px;
   }
 
@@ -1030,5 +1197,14 @@ body {
 
   .result-mbti-code {
     font-size: 2rem;
+  }
+
+  .gbl-art-wrap {
+    width: 58px;
+    height: 58px;
+  }
+
+  .gbl-poke-name {
+    font-size: 0.66rem;
   }
 }
