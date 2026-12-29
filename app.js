@@ -4,8 +4,8 @@
 let currentQuestionIndex = 0;
 let answers = new Array(MBTI_QUESTIONS.length).fill(null);
 let hasCompletedTest = false;
-let myDiagnosisResult = null; // 自分の診断結果を保持
-let currentResult = null;     // { code, percentages, tiedAxes, selectedPartners, partnerIndex, isFromDirectory }
+let myDiagnosisResult = null;
+let currentResult = null;
 
 const screens = {
   start: document.getElementById("screen-start"),
@@ -39,8 +39,6 @@ function hideSavedPreview() {
 // ==========================================
 function selectTopThreePartners(code, percentages) {
   const candidates = MBTI_TYPES[code].partners;
-
-  // 各軸における優位側パーセンテージ（50〜100）
   const userDom = AXES_META.map(meta => {
     const p = percentages[meta.key];
     return Math.max(p.left, p.right);
@@ -62,7 +60,6 @@ function selectTopThreePartners(code, percentages) {
   return scored.slice(0, 3);
 }
 
-// 解放後の別タイプ閲覧用：10匹からランダムに3匹を選出
 function pickRandomThreePartners(code) {
   const pool = [...MBTI_TYPES[code].partners];
   for (let i = pool.length - 1; i > 0; i--) {
@@ -87,8 +84,7 @@ function renderQuestion() {
   document.getElementById("question-text").textContent = q.text;
   document.getElementById("question-text-en").textContent = q.textEn;
 
-  const btnPrev = document.getElementById("btn-prev");
-  btnPrev.disabled = currentQuestionIndex === 0;
+  document.getElementById("btn-prev").disabled = currentQuestionIndex === 0;
 
   const container = document.getElementById("likert-container");
   container.innerHTML = "";
@@ -197,10 +193,10 @@ function startAnalyzing() {
   const statusEn = document.getElementById("analyzing-status-en");
 
   const steps = [
-    { ja: "E / I（エネルギーの向き）を分析中…", en: "Analyzing Extraversion vs Introversion..." },
-    { ja: "S / N（ものの見方）を分析中…", en: "Analyzing Observant vs Intuitive..." },
+    { ja: "E / I（トレーナーのエネルギー）を分析中…", en: "Analyzing Extraversion vs Introversion..." },
+    { ja: "S / N（バトルと旅の見方）を分析中…", en: "Analyzing Observant vs Intuitive..." },
     { ja: "T / F（判断の軸）を分析中…", en: "Analyzing Thinking vs Feeling..." },
-    { ja: "候補10匹からピッタリの3匹を選出中…", en: "Selecting your top 3 partners from 10 candidates..." }
+    { ja: "相棒3匹と今のGBLオススメ構築を選出中…", en: "Matching 3 partners and your GBL team..." }
   ];
 
   let stepIdx = 0;
@@ -223,7 +219,7 @@ function startAnalyzing() {
 }
 
 // ==========================================
-// 結果描画
+// 相棒カード & GBLオススメ構築カード描画
 // ==========================================
 function renderPartnerCard() {
   if (!currentResult) return;
@@ -247,7 +243,6 @@ function renderPartnerCard() {
   document.getElementById("result-partner-reason").textContent = partner.reasonJa;
   document.getElementById("result-partner-reason-en").textContent = partner.reasonEn;
 
-  // 選出された3匹のミニタブ
   const tabsEl = document.getElementById("partner-tabs");
   tabsEl.innerHTML = "";
   selectedPartners.forEach((p, idx) => {
@@ -267,13 +262,7 @@ function renderPartnerCard() {
   });
 
   document.getElementById("btn-cycle-partner").textContent = `次の選出ポケモンへ / Next (${partnerIndex + 1}/${totalPicks})`;
-
-  const shuffleBtn = document.getElementById("btn-shuffle-dir");
-  if (isFromDirectory) {
-    shuffleBtn.classList.remove("hidden");
-  } else {
-    shuffleBtn.classList.add("hidden");
-  }
+  document.getElementById("btn-shuffle-dir").classList.toggle("hidden", !isFromDirectory);
 
   const dotsEl = document.getElementById("partner-dots");
   dotsEl.innerHTML = "";
@@ -281,6 +270,64 @@ function renderPartnerCard() {
     const dot = document.createElement("span");
     dot.className = "partner-dot" + (idx === partnerIndex ? " active" : "");
     dotsEl.appendChild(dot);
+  });
+}
+
+function renderGBLTeamCard(team) {
+  document.getElementById("result-gbl-subtitle").textContent = `${team.tag} / ${team.tagEn}`;
+  document.getElementById("result-gbl-synergy").textContent = team.synergyJa;
+  document.getElementById("result-gbl-synergy-en").textContent = team.synergyEn;
+
+  const grid = document.getElementById("result-gbl-members");
+  grid.innerHTML = "";
+
+  team.members.forEach(m => {
+    const slot = document.createElement("div");
+    slot.className = "gbl-slot";
+
+    const roleCls = m.role === "lead" ? "role-lead" : (m.role === "swap" ? "role-swap" : "role-closer");
+    const artCls = m.isMega ? "gbl-art-wrap is-mega" : (m.isShadow ? "gbl-art-wrap is-shadow" : "gbl-art-wrap");
+
+    const badges = [];
+    if (m.isShadow) badges.push(`<span class="gbl-mini-badge shadow">シャドウ</span>`);
+    if (m.isMega) badges.push(`<span class="gbl-mini-badge mega">メガ</span>`);
+    if (m.moveBadge) badges.push(`<span class="gbl-mini-badge move">${m.moveBadge}</span>`);
+
+    const img = document.createElement("img");
+    img.src = getArtworkUrl(m.id);
+    img.alt = `${m.nameJa} / ${m.nameEn}`;
+    img.crossOrigin = "anonymous";
+    if (m.fallbackId) {
+      img.onerror = () => {
+        img.onerror = null;
+        img.src = getArtworkUrl(m.fallbackId);
+      };
+    }
+
+    const roleSpan = document.createElement("span");
+    roleSpan.className = `gbl-role ${roleCls}`;
+    roleSpan.textContent = `${m.roleJa} / ${m.roleEn}`;
+
+    const artWrap = document.createElement("div");
+    artWrap.className = artCls;
+    artWrap.appendChild(img);
+
+    const nameEl = document.createElement("span");
+    nameEl.className = "gbl-poke-name";
+    nameEl.textContent = m.nameJa;
+
+    slot.appendChild(roleSpan);
+    slot.appendChild(artWrap);
+    slot.appendChild(nameEl);
+
+    if (badges.length > 0) {
+      const badgeWrap = document.createElement("div");
+      badgeWrap.className = "gbl-badges";
+      badgeWrap.innerHTML = badges.join("");
+      slot.appendChild(badgeWrap);
+    }
+
+    grid.appendChild(slot);
   });
 }
 
@@ -301,6 +348,7 @@ function renderResult() {
   document.getElementById("result-mbti-title-en").textContent = info.titleEn;
 
   renderPartnerCard();
+  renderGBLTeamCard(info.gblTeam);
 
   document.getElementById("result-summary").textContent = info.summaryJa;
   document.getElementById("result-summary-en").textContent = info.summaryEn;
@@ -338,7 +386,7 @@ function renderResult() {
   if (isFromDirectory) {
     const note = document.createElement("p");
     note.className = "axis-tie-note";
-    note.textContent = "※別タイプ閲覧のため目安のバランスとランダム3匹を表示中 / Preview mode (3 random picks)";
+    note.textContent = "※別タイプ閲覧のため目安バランスとランダム3匹を表示中 / Preview mode";
     barsEl.appendChild(note);
   } else if (tiedAxes.length > 0) {
     const note = document.createElement("p");
@@ -347,12 +395,7 @@ function renderResult() {
     barsEl.appendChild(note);
   }
 
-  const backMyBtn = document.getElementById("btn-back-to-my-result");
-  if (isFromDirectory && myDiagnosisResult) {
-    backMyBtn.classList.remove("hidden");
-  } else {
-    backMyBtn.classList.add("hidden");
-  }
+  document.getElementById("btn-back-to-my-result").classList.toggle("hidden", !(isFromDirectory && myDiagnosisResult));
 
   const matchEl = document.getElementById("result-best-match");
   matchEl.innerHTML = "";
@@ -362,9 +405,7 @@ function renderResult() {
     btn.type = "button";
     btn.className = "match-pill";
     btn.textContent = `${compCode}（${compInfo.titleJa}）`;
-    btn.addEventListener("click", () => {
-      openTypePreview(compCode);
-    });
+    btn.addEventListener("click", () => openTypePreview(compCode));
     matchEl.appendChild(btn);
   });
 
@@ -399,6 +440,7 @@ function renderDirectory() {
   Object.keys(MBTI_TYPES).forEach(code => {
     const info = MBTI_TYPES[code];
     const randomShow = info.partners[Math.floor(Math.random() * info.partners.length)];
+    const leadPoke = info.gblTeam.members[0];
     const card = document.createElement("button");
     card.type = "button";
     card.className = "dir-card";
@@ -406,17 +448,15 @@ function renderDirectory() {
       <img src="${getArtworkUrl(randomShow.id)}" alt="${info.titleJa}" loading="lazy" />
       <span class="dir-code">${code}</span>
       <span class="dir-title">${info.titleJa} / ${info.titleEn}</span>
-      <span class="dir-poke">候補10匹 / 10 candidates</span>
+      <span class="dir-poke">初手：${leadPoke.nameJa} 他</span>
     `;
-    card.addEventListener("click", () => {
-      openTypePreview(code);
-    });
+    card.addEventListener("click", () => openTypePreview(code));
     grid.appendChild(card);
   });
 }
 
 // ==========================================
-// 結果カードPNG生成（1080×1350）
+// 結果カードPNG生成（1080×1560：相棒＋GBL3体構築収録）
 // ==========================================
 function roundRectPath(ctx, x, y, w, h, r) {
   const radius = Math.min(r, w / 2, h / 2);
@@ -468,7 +508,7 @@ function wrapText(ctx, text, maxWidth, byWord, maxLines) {
   return lines;
 }
 
-async function loadImageForCanvas(url) {
+async function fetchImageSingle(url) {
   try {
     const res = await fetch(url, { mode: "cors" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -496,14 +536,37 @@ async function loadImageForCanvas(url) {
   }
 }
 
+async function loadImageWithFallback(primaryId, fallbackId = null) {
+  try {
+    return await fetchImageSingle(getArtworkUrl(primaryId));
+  } catch {
+    if (fallbackId && fallbackId !== primaryId) {
+      try {
+        return await fetchImageSingle(getArtworkUrl(fallbackId));
+      } catch {
+        return null;
+      }
+    }
+    return null;
+  }
+}
+
+function drawFitImage(ctx, img, cx, cy, maxSize) {
+  const scale = Math.min(maxSize / img.width, maxSize / img.height);
+  const dw = img.width * scale;
+  const dh = img.height * scale;
+  ctx.drawImage(img, cx - dw / 2, cy - dh / 2, dw, dh);
+}
+
 async function generateResultCardCanvas() {
   const { code, percentages, selectedPartners, partnerIndex, isFromDirectory } = currentResult;
   const info = MBTI_TYPES[code];
   const group = GROUP_META[info.group];
   const partner = selectedPartners[partnerIndex];
+  const team = info.gblTeam;
 
   const W = 1080;
-  const H = 1350;
+  const H = 1560;
   const canvas = document.createElement("canvas");
   canvas.width = W;
   canvas.height = H;
@@ -512,13 +575,15 @@ async function generateResultCardCanvas() {
   const sansFont = `"Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif`;
   const serifFont = `"Hiragino Mincho ProN", "Yu Mincho", Georgia, serif`;
 
-  const bg = ctx.createRadialGradient(W / 2, 140, 80, W / 2, H / 2, 1100);
+  // 背景
+  const bg = ctx.createRadialGradient(W / 2, 140, 80, W / 2, H / 2, 1250);
   bg.addColorStop(0, "#f8f1e7");
   bg.addColorStop(1, "#e8d8c4");
   ctx.fillStyle = bg;
   ctx.fillRect(0, 0, W, H);
 
-  const fx = 42, fy = 36, fw = W - 84, fh = H - 72, fr = 60;
+  // フレーム外枠
+  const fx = 42, fy = 32, fw = W - 84, fh = H - 64, fr = 60;
   ctx.save();
   ctx.shadowColor = "rgba(64, 39, 22, 0.24)";
   ctx.shadowBlur = 30;
@@ -531,13 +596,13 @@ async function generateResultCardCanvas() {
   ctx.save();
   roundRectPath(ctx, fx, fy, fw, fh, fr);
   ctx.clip();
-  const redGrad = ctx.createLinearGradient(0, fy, 0, 152);
+  const redGrad = ctx.createLinearGradient(0, fy, 0, 142);
   redGrad.addColorStop(0, "#b5332d");
   redGrad.addColorStop(1, "#8e231e");
   ctx.fillStyle = redGrad;
-  ctx.fillRect(fx, fy, fw, 116);
+  ctx.fillRect(fx, fy, fw, 110);
   ctx.fillStyle = "#2e2420";
-  ctx.fillRect(fx, 152, fw, 14);
+  ctx.fillRect(fx, 142, fw, 14);
   ctx.restore();
 
   roundRectPath(ctx, fx, fy, fw, fh, fr);
@@ -549,51 +614,61 @@ async function generateResultCardCanvas() {
   ctx.textBaseline = "middle";
   ctx.fillStyle = "#f8e5ba";
   ctx.font = `bold 18px ${sansFont}`;
-  ctx.fillText("16-TYPE PERSONALITY DIAGNOSTIC", W / 2, 74);
+  ctx.fillText("16-TYPE & GBL PARTNER DIAGNOSTIC", W / 2, 68);
   ctx.fillStyle = "#ffffff";
-  ctx.font = `bold 34px ${serifFont}`;
-  ctx.fillText("推しポケモン MBTI鏡  /  Pokemon MBTI Mirror", W / 2, 118);
+  ctx.font = `bold 33px ${serifFont}`;
+  ctx.fillText("推しポケモン MBTI鏡  /  Pokemon MBTI Mirror", W / 2, 110);
 
   ctx.beginPath();
-  ctx.arc(W / 2, 159, 25, 0, Math.PI * 2);
+  ctx.arc(W / 2, 149, 24, 0, Math.PI * 2);
   ctx.fillStyle = "#f8f4ed";
   ctx.fill();
   ctx.strokeStyle = "#2e2420";
   ctx.lineWidth = 8;
   ctx.stroke();
 
-  roundRectPath(ctx, 76, 204, W - 152, 1084, 42);
+  // 内側鏡面
+  roundRectPath(ctx, 76, 194, W - 152, 1304, 42);
   ctx.fillStyle = "#fffdf9";
   ctx.fill();
   ctx.strokeStyle = "#c9a45c";
   ctx.lineWidth = 4;
   ctx.stroke();
 
+  // グループバッジ & コード
   const grpText = `${group.ja}グループ / ${group.en}`;
-  ctx.font = `bold 20px ${sansFont}`;
-  const grpW = ctx.measureText(grpText).width + 48;
-  roundRectPath(ctx, W / 2 - grpW / 2, 226, grpW, 38, 19);
+  ctx.font = `bold 19px ${sansFont}`;
+  const grpW = ctx.measureText(grpText).width + 44;
+  roundRectPath(ctx, W / 2 - grpW / 2, 218, grpW, 36, 18);
   ctx.fillStyle = group.bg;
   ctx.fill();
   ctx.strokeStyle = group.border;
   ctx.lineWidth = 2.5;
   ctx.stroke();
   ctx.fillStyle = group.main;
-  ctx.fillText(grpText, W / 2, 245);
+  ctx.fillText(grpText, W / 2, 236);
 
   ctx.fillStyle = "#8e231e";
-  ctx.font = `bold 82px Georgia, serif`;
-  ctx.fillText(code, W / 2, 322);
-
+  ctx.font = `bold 74px Georgia, serif`;
+  ctx.fillText(code, W / 2, 302);
   ctx.fillStyle = "#382a23";
-  ctx.font = `bold 28px ${serifFont}`;
-  ctx.fillText(`${info.titleJa}  /  ${info.titleEn}`, W / 2, 376);
+  ctx.font = `bold 26px ${serifFont}`;
+  ctx.fillText(`${info.titleJa}  /  ${info.titleEn}`, W / 2, 348);
+
+  // 相棒画像＆GBL3体画像を並列ロード
+  const [partnerImg, gblImg0, gblImg1, gblImg2] = await Promise.all([
+    loadImageWithFallback(partner.id),
+    loadImageWithFallback(team.members[0].id, team.members[0].fallbackId),
+    loadImageWithFallback(team.members[1].id, team.members[1].fallbackId),
+    loadImageWithFallback(team.members[2].id, team.members[2].fallbackId)
+  ]);
+  const gblImgs = [gblImg0, gblImg1, gblImg2];
 
   // 相棒丸枠
-  const artCX = W / 2, artCY = 524, artR = 118;
+  const artCX = W / 2, artCY = 478, artR = 102;
   ctx.beginPath();
   ctx.arc(artCX, artCY, artR, 0, Math.PI * 2);
-  const artBg = ctx.createRadialGradient(artCX, artCY, 18, artCX, artCY, artR);
+  const artBg = ctx.createRadialGradient(artCX, artCY, 16, artCX, artCY, artR);
   artBg.addColorStop(0, "#ffffff");
   artBg.addColorStop(1, "#f5ead9");
   ctx.fillStyle = artBg;
@@ -602,65 +677,144 @@ async function generateResultCardCanvas() {
   ctx.lineWidth = 6;
   ctx.stroke();
 
-  let pokeImg = null;
-  try {
-    pokeImg = await loadImageForCanvas(getArtworkUrl(partner.id));
-  } catch {
-    pokeImg = null;
-  }
-
-  if (pokeImg) {
-    const maxDraw = 202;
-    const scale = Math.min(maxDraw / pokeImg.width, maxDraw / pokeImg.height);
-    const dw = pokeImg.width * scale;
-    const dh = pokeImg.height * scale;
+  if (partnerImg) {
     ctx.save();
     ctx.beginPath();
     ctx.arc(artCX, artCY, artR - 4, 0, Math.PI * 2);
     ctx.clip();
-    ctx.drawImage(pokeImg, artCX - dw / 2, artCY - dh / 2, dw, dh);
+    drawFitImage(ctx, partnerImg, artCX, artCY, 178);
     ctx.restore();
   } else {
-    ctx.font = `76px ${sansFont}`;
+    ctx.font = `68px ${sansFont}`;
     ctx.fillStyle = "#c9a45c";
     ctx.fillText("🪞", artCX, artCY + 6);
   }
 
   ctx.fillStyle = "#8e231e";
-  ctx.font = `bold 34px ${serifFont}`;
-  ctx.fillText(`相棒：${partner.nameJa}`, W / 2, 676);
+  ctx.font = `bold 30px ${serifFont}`;
+  ctx.fillText(`相棒：${partner.nameJa}`, W / 2, 608);
 
   const subPartnerText = !isFromDirectory && partner.matchPct != null
     ? `No.${partner.id} ${partner.nameEn}  |  シンクロ率 ${partner.matchPct}%`
     : `No.${partner.id} ${partner.nameEn}`;
   ctx.fillStyle = "#745f55";
-  ctx.font = `20px ${sansFont}`;
-  ctx.fillText(subPartnerText, W / 2, 712);
+  ctx.font = `19px ${sansFont}`;
+  ctx.fillText(subPartnerText, W / 2, 640);
 
-  // 選出3匹リスト
   const trioLine = `選出3匹 / Top 3: ` + selectedPartners.map(p => p.nameJa).join(" ・ ");
   ctx.fillStyle = "#9c7b43";
-  ctx.font = `bold 17px ${sansFont}`;
-  ctx.fillText(trioLine, W / 2, 744);
+  ctx.font = `bold 16px ${sansFont}`;
+  ctx.fillText(trioLine, W / 2, 668);
 
-  roundRectPath(ctx, 124, 766, W - 248, 118, 22);
+  // GBLオススメ構築ボックス
+  const gx = 114, gy = 692, gw = W - 228, gh = 266;
+  roundRectPath(ctx, gx, gy, gw, gh, 24);
+  ctx.fillStyle = "#eff5fb";
+  ctx.fill();
+  ctx.strokeStyle = "#b6cde0";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  ctx.fillStyle = "#244b6d";
+  ctx.font = `bold 20px ${sansFont}`;
+  ctx.fillText("⚔️ GBLオススメ3体パーティ / GBL Team Pick", W / 2, gy + 24);
+  ctx.fillStyle = "#54738e";
+  ctx.font = `bold 15px ${sansFont}`;
+  ctx.fillText(`${team.tag} / ${team.tagEn}`, W / 2, gy + 48);
+
+  const slotW = 256, slotH = 152, slotGap = 18;
+  const slotsStartX = W / 2 - (slotW * 3 + slotGap * 2) / 2;
+  const slotY = gy + 64;
+
+  team.members.forEach((m, i) => {
+    const sx = slotsStartX + i * (slotW + slotGap);
+    const scx = sx + slotW / 2;
+    roundRectPath(ctx, sx, slotY, slotW, slotH, 18);
+    ctx.fillStyle = "#ffffff";
+    ctx.fill();
+    ctx.strokeStyle = "#cde0ee";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // 役割ピル
+    const roleBg = m.role === "lead" ? "#fbeae7" : (m.role === "swap" ? "#e8f3fb" : "#f0ebf9");
+    const roleFg = m.role === "lead" ? "#8f2d23" : (m.role === "swap" ? "#225a82" : "#573d88");
+    const roleText = `${m.roleJa} / ${m.roleEn}`;
+    ctx.font = `bold 13px ${sansFont}`;
+    const rw = ctx.measureText(roleText).width + 20;
+    roundRectPath(ctx, scx - rw / 2, slotY + 8, rw, 22, 11);
+    ctx.fillStyle = roleBg;
+    ctx.fill();
+    ctx.fillStyle = roleFg;
+    ctx.fillText(roleText, scx, slotY + 19);
+
+    // 画像枠（シャドウ・メガ演出）
+    const pcy = slotY + 69;
+    if (m.isShadow) {
+      ctx.beginPath();
+      ctx.arc(scx, pcy, 36, 0, Math.PI * 2);
+      const sg = ctx.createRadialGradient(scx, pcy, 8, scx, pcy, 36);
+      sg.addColorStop(0, "#ffffff");
+      sg.addColorStop(1, "#cfa6ea");
+      ctx.fillStyle = sg;
+      ctx.fill();
+    } else if (m.isMega) {
+      ctx.beginPath();
+      ctx.arc(scx, pcy, 36, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.strokeStyle = "#cf82be";
+      ctx.lineWidth = 4;
+      ctx.stroke();
+    }
+
+    if (gblImgs[i]) {
+      drawFitImage(ctx, gblImgs[i], scx, pcy, 68);
+    }
+
+    ctx.fillStyle = "#382a23";
+    ctx.font = `bold 17px ${sansFont}`;
+    ctx.fillText(m.nameJa, scx, slotY + 116);
+
+    const tagParts = [];
+    if (m.isShadow) tagParts.push("シャドウ");
+    if (m.isMega) tagParts.push("メガ");
+    if (m.moveBadge) tagParts.push(m.moveBadge);
+    if (tagParts.length > 0) {
+      ctx.fillStyle = m.isShadow ? "#6c2b90" : (m.isMega ? "#823462" : "#54473f");
+      ctx.font = `bold 12px ${sansFont}`;
+      ctx.fillText(tagParts.join(" · "), scx, slotY + 137);
+    }
+  });
+
+  // 補完メモ
+  ctx.font = `14px ${sansFont}`;
+  ctx.fillStyle = "#2b465e";
+  const synLines = wrapText(ctx, team.synergyJa, gw - 44, false, 2);
+  synLines.forEach((line, idx) => {
+    ctx.fillText(line, W / 2, gy + 230 + idx * 19);
+  });
+
+  // 性格まとめボックス
+  roundRectPath(ctx, 114, 976, W - 228, 108, 22);
   ctx.fillStyle = "#f9f3ea";
   ctx.fill();
   ctx.strokeStyle = "#dfd0ba";
   ctx.lineWidth = 2;
   ctx.stroke();
 
-  ctx.font = `bold 20px ${sansFont}`;
-  const jaLines = wrapText(ctx, info.summaryJa, W - 296, false, 2);
+  ctx.font = `bold 19px ${sansFont}`;
+  const jaLines = wrapText(ctx, info.summaryJa, W - 276, false, 2);
   ctx.fillStyle = "#382a23";
-  jaLines.forEach((line, i) => ctx.fillText(line, W / 2, 796 + i * 27));
+  jaLines.forEach((line, i) => ctx.fillText(line, W / 2, 1004 + i * 25));
 
-  ctx.font = `15px ${sansFont}`;
-  const enLines = wrapText(ctx, info.summaryEn, W - 296, true, 2);
+  ctx.font = `14px ${sansFont}`;
+  const enLines = wrapText(ctx, info.summaryEn, W - 276, true, 2);
   ctx.fillStyle = "#745f55";
-  enLines.forEach((line, i) => ctx.fillText(line, W / 2, 849 + i * 20));
+  enLines.forEach((line, i) => ctx.fillText(line, W / 2, 1054 + i * 18));
 
-  roundRectPath(ctx, 124, 902, W - 248, 218, 22);
+  // 4軸バーボックス
+  roundRectPath(ctx, 114, 1102, W - 228, 212, 22);
   ctx.fillStyle = "#ffffff";
   ctx.fill();
   ctx.strokeStyle = "#e5d5be";
@@ -669,25 +823,25 @@ async function generateResultCardCanvas() {
 
   ctx.fillStyle = "#9c7b43";
   ctx.font = `bold 18px ${sansFont}`;
-  ctx.fillText("✦ 4つの指標バランス / 4-Axis Profile ✦", W / 2, 928);
+  ctx.fillText("✦ 4つの指標バランス / 4-Axis Profile ✦", W / 2, 1126);
 
-  const barLeft = 172, barW = W - 344;
+  const barLeft = 162, barW = W - 324;
   AXES_META.forEach((meta, i) => {
-    const y = 962 + i * 44;
+    const y = 1158 + i * 41;
     const p = percentages[meta.key];
     const domLeft = code.includes(meta.left);
 
-    ctx.font = `${domLeft ? "bold " : ""}17px ${sansFont}`;
+    ctx.font = `${domLeft ? "bold " : ""}16px ${sansFont}`;
     ctx.fillStyle = domLeft ? "#382a23" : "#8f7a6f";
     ctx.textAlign = "left";
     ctx.fillText(`${meta.left} ${meta.leftJa} ${p.left}%`, barLeft, y);
 
-    ctx.font = `${!domLeft ? "bold " : ""}17px ${sansFont}`;
+    ctx.font = `${!domLeft ? "bold " : ""}16px ${sansFont}`;
     ctx.fillStyle = !domLeft ? "#382a23" : "#8f7a6f";
     ctx.textAlign = "right";
     ctx.fillText(`${p.right}% ${meta.rightJa} ${meta.right}`, barLeft + barW, y);
 
-    const ty = y + 12, th = 12;
+    const ty = y + 11, th = 11;
     ctx.save();
     roundRectPath(ctx, barLeft, ty, barW, th, 6);
     ctx.clip();
@@ -699,29 +853,30 @@ async function generateResultCardCanvas() {
     ctx.restore();
   });
 
+  // 相性 & フッター
   ctx.textAlign = "center";
   const compStr = info.compatible.map(c => `${c}(${MBTI_TYPES[c].titleJa})`).join(" / ");
   const matchPill = `ベスト相性 / Best Match: ${compStr}`;
-  ctx.font = `bold 19px ${sansFont}`;
-  const mpW = Math.min(ctx.measureText(matchPill).width + 44, W - 220);
-  roundRectPath(ctx, W / 2 - mpW / 2, 1140, mpW, 40, 20);
+  ctx.font = `bold 18px ${sansFont}`;
+  const mpW = Math.min(ctx.measureText(matchPill).width + 40, W - 210);
+  roundRectPath(ctx, W / 2 - mpW / 2, 1332, mpW, 38, 19);
   ctx.fillStyle = "#f3e4e1";
   ctx.fill();
   ctx.strokeStyle = "#d9b4ae";
   ctx.lineWidth = 2;
   ctx.stroke();
   ctx.fillStyle = "#852b27";
-  ctx.fillText(matchPill, W / 2, 1161);
+  ctx.fillText(matchPill, W / 2, 1351);
 
   ctx.fillStyle = "#852b27";
   ctx.font = `bold 21px ${sansFont}`;
-  ctx.fillText("#ポケモンMBTI鏡   #PokemonMBTI", W / 2, 1216);
+  ctx.fillText("#ポケモンMBTI鏡   #PokemonMBTI", W / 2, 1408);
 
   if (window.location.protocol.startsWith("http") && window.location.hostname !== "localhost") {
     ctx.fillStyle = "#745f55";
     ctx.font = `17px ${sansFont}`;
     const hostPath = `${window.location.hostname}${window.location.pathname}`.replace(/\/$/, "");
-    ctx.fillText(hostPath, W / 2, 1254);
+    ctx.fillText(hostPath, W / 2, 1446);
   }
 
   return canvas;
@@ -823,14 +978,16 @@ document.getElementById("btn-share").addEventListener("click", () => {
   const syncText = !currentResult.isFromDirectory && partner.matchPct != null
     ? `（シンクロ率 ${partner.matchPct}%）`
     : "";
-  const trioJa = currentResult.selectedPartners.map(p => p.nameJa).join("・");
+  const gblLine = info.gblTeam.members
+    .map(m => `${m.roleJa}:${m.isShadow ? "S" : ""}${m.nameJa}`)
+    .join(" / ");
 
   const text =
     `🪞推しポケモン MBTI鏡の結果は…\n` +
     `【${currentResult.code}：${info.titleJa} / ${info.titleEn}】\n` +
-    `相棒ポケモン：${partner.nameJa}（${partner.nameEn}）${syncText}\n` +
-    `選出された3匹：${trioJa}\n\n` +
-    `#ポケモンMBTI鏡 #PokemonMBTI`;
+    `相棒：${partner.nameJa}（${partner.nameEn}）${syncText}\n` +
+    `⚔️GBL構築：${gblLine}\n\n` +
+    `#ポケモンMBTI鏡 #PokemonMBTI #GBL`;
   const url = window.location.href;
   const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
   window.open(shareUrl, "_blank");
