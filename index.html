@@ -4,24 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>推しポケモン MBTI鏡 / Pokemon MBTI Mirror</title>
-  <meta name="description" content="20問に答えるだけで16タイプとあなたに相応しい相棒ポケモンを診断！各タイプ10匹候補からピッタリの3匹を自動選出するバイリンガル診断アプリ。" />
+  <meta name="description" content="ポケモン世界の20問に答えて16タイプを診断！相棒ポケモン3匹の自動選出に加え、今のGBL環境に合わせたオススメ構築（初手・引先・ラスイチ）も表示。" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="推しポケモン MBTI鏡 / Pokemon MBTI Mirror" />
-  <meta property="og:description" content="20の質問で16タイプ診断＋160匹候補から相棒ポケモン3匹を自動選出。結果カードPNG保存・Xシェア対応。" />
+  <meta property="og:description" content="20の質問で16タイプ診断＋相棒ポケモン＆GBLオススメ3体パーティを提案。PNG保存・Xシェア対応。" />
   <meta name="twitter:card" content="summary" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
   <main class="app-shell">
     <div class="mirror-assembly">
       <section class="mirror-frame" aria-label="Pokemon MBTI Mirror">
         <header class="mirror-top-band">
-          <span class="band-kicker">16-TYPE PERSONALITY DIAGNOSTIC</span>
+          <span class="band-kicker">16-TYPE &amp; GBL PARTNER DIAGNOSTIC</span>
           <div class="pokeball-clasp" aria-hidden="true"></div>
         </header>
 
         <div class="mirror-inner">
-          <!-- 1. トップ画面（診断前は16タイプ・相棒一覧を非表示） -->
+          <!-- 1. トップ画面（診断前は16タイプ・相棒・パーティ非表示） -->
           <div id="screen-start" class="screen active">
             <h1 class="app-title">
               推しポケモン MBTI鏡
@@ -31,23 +31,23 @@
             <div class="mirror-emblem" aria-hidden="true">🪞</div>
 
             <p class="description">
-              20の質問に答えるだけで、<br />
-              あなたの性格タイプ（16タイプ）と<br />
-              相棒にぴったりのポケモン3匹を映し出します。
+              ポケモン世界の20の質問に答えるだけで、<br />
+              あなたの性格タイプ（16タイプ）・相棒ポケモン3匹・<br />
+              さらに今のGBL環境に合った<strong>オススメ3体パーティ</strong>を映し出します。
               <span class="en-sub">
-                Answer 20 quick questions to reveal your personality type and 3 Pokémon partners matched to your profile!
+                Answer 20 Pokémon-world questions to reveal your 16-type profile, 3 matched partners, and a current GBL Great League team!
               </span>
             </p>
 
             <div class="start-meta-pills">
               <span class="meta-pill">全20問 / 約2分</span>
-              <span class="meta-pill">各タイプ10匹から3匹選出</span>
-              <span class="meta-pill">日英対応 / PNG保存</span>
+              <span class="meta-pill">相棒10匹→3匹選出</span>
+              <span class="meta-pill">GBL補完パーティ提案</span>
             </div>
 
             <p class="secret-note">
-              🔒 どのタイプにどの相棒がいるかは診断後のお楽しみ！
-              <span class="en-sub">Partner lineups are hidden until you finish the test.</span>
+              🔒 相棒候補やオススメ構築は診断後のお楽しみ！
+              <span class="en-sub">Partners and GBL teams stay hidden until you complete the test.</span>
             </p>
 
             <button id="btn-start" class="btn-primary" type="button">
@@ -84,8 +84,8 @@
           <!-- 3. 分析中画面 -->
           <div id="screen-analyzing" class="screen">
             <p class="chant-lead">
-              鏡があなたの心を映しています…
-              <span class="en-sub">The mirror is reading your personality…</span>
+              鏡がトレーナーの心を映しています…
+              <span class="en-sub">The mirror is reading your Trainer spirit…</span>
             </p>
 
             <div class="chant-circle">
@@ -105,6 +105,7 @@
               <p id="result-mbti-title-en" class="result-mbti-title-en">Architect</p>
             </div>
 
+            <!-- 相棒ポケモン選出カード -->
             <div class="partner-card">
               <p class="partner-label">あなたにピッタリの相棒ポケモン / Auto-Matched Partner</p>
               <span id="result-pick-badge" class="pick-badge">10匹中・選出 #1 / 3（シンクロ率 95%）</span>
@@ -131,6 +132,21 @@
                 </div>
                 <div id="partner-dots" class="partner-dots" aria-hidden="true"></div>
               </div>
+            </div>
+
+            <!-- GBLオススメ構築カード（初手・引先・ラスイチ） -->
+            <div class="gbl-card">
+              <p class="gbl-heading">
+                ⚔️ GBLオススメ3体パーティ / GBL Team Pick
+              </p>
+              <p id="result-gbl-subtitle" class="gbl-subtitle">
+                スーパーリーグ・メガ版（CP1500）
+              </p>
+
+              <div id="result-gbl-members" class="gbl-grid"></div>
+
+              <p id="result-gbl-synergy" class="gbl-synergy">---</p>
+              <p id="result-gbl-synergy-en" class="gbl-synergy-en">---</p>
             </div>
 
             <div class="result-section-box">
@@ -189,12 +205,12 @@
           <!-- 5. 全16タイプ一覧画面（診断完了後に解放） -->
           <div id="screen-directory" class="screen">
             <h2 class="directory-title">
-              全16タイプ × 相棒候補一覧
-              <span class="en-sub">All 16 Types (10 Candidates Each)</span>
+              全16タイプ × 相棒＆GBL構築一覧
+              <span class="en-sub">All 16 Types, Partners &amp; GBL Teams</span>
             </h2>
             <p class="directory-note">
-              各タイプをタップすると、候補10匹から3匹がピックアップ表示されます。
-              <span class="en-sub">Tap any type to preview 3 picks from its 10 candidates.</span>
+              各タイプをタップすると、候補10匹からランダム3匹＋対応GBL構築が見られます。
+              <span class="en-sub">Tap any type to view 3 picks and its recommended GBL team.</span>
             </p>
             <div id="directory-grid" class="directory-grid"></div>
             <button id="btn-back-from-directory" class="btn-ghost" type="button" style="margin-top:14px;">
@@ -210,11 +226,12 @@
 
     <footer class="app-footer">
       MBTI風の非公式ファン診断アプリ / Fan-made 16-type test<br />
+      GBL Meta Reference: Daydream Destinations (Great League: Mega Edition)<br />
       Artwork: PokéAPI
     </footer>
   </main>
 
-  <script src="data.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="data.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
