@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>推しポケモン MBTI鏡 / Pokemon MBTI Mirror</title>
+  <meta name="description" content="20問に答えるだけで16タイプとあなたに相応しい相棒ポケモンを診断！日英バイリンガル対応のMBTI風ポケモン診断アプリ。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="推しポケモン MBTI鏡 / Pokemon MBTI Mirror" />
+  <meta property="og:description" content="20の質問で16タイプ診断＋相棒ポケモンを表示。結果カードPNG保存・Xシェア対応。" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="style.css?v=1" />
+</head>
+<body>
+  <main class="app-shell">
+    <div class="mirror-assembly">
+      <section class="mirror-frame" aria-label="Pokemon MBTI Mirror">
+        <!-- ヘッダー帯（Flex配置で留め具と文字が重ならない構造） -->
+        <header class="mirror-top-band">
+          <span class="band-kicker">16-TYPE PERSONALITY DIAGNOSTIC</span>
+          <div class="pokeball-clasp" aria-hidden="true"></div>
+        </header>
+
+        <div class="mirror-inner">
+          <!-- 1. トップ画面 -->
+          <div id="screen-start" class="screen active">
+            <h1 class="app-title">
+              推しポケモン MBTI鏡
+              <span class="title-en">Pokemon MBTI Mirror</span>
+            </h1>
+
+            <div class="mirror-emblem" aria-hidden="true">🪞</div>
+
+            <p class="description">
+              20の質問に答えるだけで、<br />
+              あなたの性格タイプ（16タイプ）と<br />
+              相棒にぴったりのポケモンを映し出します。
+              <span class="en-sub">
+                Answer 20 quick questions to reveal your 16-type personality and destined Pokémon partner!
+              </span>
+            </p>
+
+            <div class="start-meta-pills">
+              <span class="meta-pill">全20問 / 約2分</span>
+              <span class="meta-pill">16タイプ × 48匹</span>
+              <span class="meta-pill">日英対応 / PNG保存</span>
+            </div>
+
+            <button id="btn-start" class="btn-primary" type="button">
+              診断をはじめる
+              <span class="btn-en">Start the Test</span>
+            </button>
+
+            <button id="btn-directory-from-start" class="btn-ghost" type="button">
+              全16タイプと相棒一覧を見る
+              <span class="btn-en">Browse All 16 Types</span>
+            </button>
+          </div>
+
+          <!-- 2. 質問画面 -->
+          <div id="screen-question" class="screen">
+            <div class="progress-wrap">
+              <div class="progress-header">
+                <span id="question-count" class="question-badge">Q1 / 20</span>
+                <span id="progress-percent" class="progress-percent">0%</span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div id="progress-bar-fill" class="progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="question-card">
+              <h2 id="question-text" class="question-text">質問を読み込み中…</h2>
+              <p id="question-text-en" class="question-text-en">Loading question...</p>
+            </div>
+
+            <div id="likert-container" class="likert-list" role="group" aria-label="Answer choices"></div>
+
+            <div class="question-nav">
+              <button id="btn-prev" class="btn-nav" type="button">← 前の質問へ / Back</button>
+              <button id="btn-quit-to-start" class="btn-nav" type="button">トップへ戻る / Quit</button>
+            </div>
+          </div>
+
+          <!-- 3. 分析中画面 -->
+          <div id="screen-analyzing" class="screen">
+            <p class="chant-lead">
+              鏡があなたの心を映しています…
+              <span class="en-sub">The mirror is reading your personality…</span>
+            </p>
+
+            <div class="chant-circle">
+              <div class="pulse-ring" aria-hidden="true">✨</div>
+              <p id="analyzing-status" class="chant-text">E / I のバランスを分析中…</p>
+              <p id="analyzing-status-en" class="chant-text-en">Analyzing your 4 dimensions...</p>
+            </div>
+          </div>
+
+          <!-- 4. 結果画面 -->
+          <div id="screen-result" class="screen">
+            <span id="result-group-badge" class="group-badge">分析家 / Analyst</span>
+
+            <div class="result-type-header">
+              <h2 id="result-mbti-code" class="result-mbti-code">INTJ</h2>
+              <p id="result-mbti-title" class="result-mbti-title">建築家</p>
+              <p id="result-mbti-title-en" class="result-mbti-title-en">Architect</p>
+            </div>
+
+            <div class="partner-card">
+              <p class="partner-label">あなたに相応しい相棒ポケモン / Your Partner Pokémon</p>
+
+              <div class="result-art-frame">
+                <img id="result-art-img" src="" alt="" crossorigin="anonymous" />
+              </div>
+
+              <h3 id="result-partner-name" class="result-partner-name">---</h3>
+              <p id="result-partner-name-en" class="result-partner-name-en">No.---</p>
+
+              <p id="result-partner-reason" class="partner-reason">---</p>
+              <p id="result-partner-reason-en" class="partner-reason-en">---</p>
+
+              <div class="partner-switch-row">
+                <button id="btn-cycle-partner" class="btn-chip" type="button">
+                  別の相棒も見る / Next Match
+                </button>
+                <div id="partner-dots" class="partner-dots" aria-hidden="true"></div>
+              </div>
+            </div>
+
+            <div class="result-section-box">
+              <p class="section-heading">性格のまとめ / Personality Summary</p>
+              <p id="result-summary" class="result-summary">---</p>
+              <p id="result-summary-en" class="result-summary-en">---</p>
+
+              <div id="result-strengths" class="strengths-list"></div>
+            </div>
+
+            <div class="result-section-box">
+              <p class="section-heading">4つの指標バランス / Your 4-Axis Profile</p>
+              <div id="result-axes-bars" class="axes-bars"></div>
+            </div>
+
+            <div class="result-section-box match-box">
+              <p class="section-heading">相性の良いタイプ / Best Match</p>
+              <div id="result-best-match" class="best-match-list"></div>
+            </div>
+
+            <div class="result-actions">
+              <button id="btn-share" class="btn-share" type="button">
+                X（Twitter）で結果をシェア
+                <span class="btn-en">Share Result on X</span>
+              </button>
+              <button id="btn-save-image" class="btn-gold" type="button">
+                結果カードをPNG画像で保存
+                <span class="btn-en">Save Result Card as PNG</span>
+              </button>
+              <button id="btn-open-directory" class="btn-secondary" type="button">
+                全16タイプ一覧を見る
+                <span class="btn-en">Browse All 16 Types</span>
+              </button>
+              <button id="btn-retry" class="btn-ghost" type="button">
+                もう一度診断する
+                <span class="btn-en">Retake the Test</span>
+              </button>
+            </div>
+
+            <!-- PNGプレビュー（スマホ・X内ブラウザの長押し保存用） -->
+            <div id="saved-image-preview" class="saved-preview hidden">
+              <p class="saved-preview-msg">
+                画像を生成しました！長押し（PCは右クリック）でも保存できます
+                <span class="en-sub">Card ready! Long-press (or right-click) to save.</span>
+              </p>
+              <img id="saved-image-el" src="" alt="Saved MBTI Result Card" />
+              <button id="btn-close-preview" class="btn-nav" type="button" style="margin-top:8px;">
+                プレビューを閉じる / Close Preview
+              </button>
+            </div>
+          </div>
+
+          <!-- 5. 全16タイプ一覧画面 -->
+          <div id="screen-directory" class="screen">
+            <h2 class="directory-title">
+              全16タイプ × 相棒一覧
+              <span class="en-sub">All 16 Types &amp; Partner Pokémon</span>
+            </h2>
+            <p class="directory-note">
+              カードをタップすると詳細結果が開きます。
+              <span class="en-sub">Tap any card to view its full profile.</span>
+            </p>
+            <div id="directory-grid" class="directory-grid"></div>
+            <button id="btn-back-from-directory" class="btn-ghost" type="button" style="margin-top:14px;">
+              もどる / Back
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 木製スタンド -->
+      <div class="mirror-stand-neck" aria-hidden="true"></div>
+      <div class="mirror-stand-base" aria-hidden="true"></div>
+    </div>
+
+    <footer class="app-footer">
+      MBTI風の非公式ファン診断アプリ / Fan-made 16-type test<br />
+      Artwork: PokéAPI
+    </footer>
+  </main>
+
+  <script src="data.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
