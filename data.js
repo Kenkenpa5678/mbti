@@ -15,28 +15,108 @@ const AXES_META = [
   { key: "JP", left: "J", leftJa: "判断型", leftEn: "Judging", right: "P", rightJa: "知覚型", rightEn: "Prospecting", color: "#6a5599" }
 ];
 
-// 全20問（各軸5問）
+// 全20問（ポケモン世界観・各軸5問・日英併記）
 const MBTI_QUESTIONS = [
-  { id: "q1", axis: "EI", dir: "E", text: "初対面の人とも、わりとすぐに打ち解けて話せる方だ。", textEn: "I warm up easily and enjoy chatting with people I just met." },
-  { id: "q2", axis: "SN", dir: "S", text: "抽象的な理想論よりも、目の前の事実や実体験を重視する。", textEn: "I rely on concrete facts and real experience over abstract ideas." },
-  { id: "q3", axis: "TF", dir: "T", text: "意見が割れたときは、気持ちより論理や公平さを優先して判断する。", textEn: "When opinions clash, I prioritize logic and fairness over feelings." },
-  { id: "q4", axis: "JP", dir: "J", text: "旅行や作業は、あらかじめ予定や計画をしっかり立てておきたい。", textEn: "I like planning trips and projects thoroughly in advance." },
-  { id: "q5", axis: "EI", dir: "I", text: "休日や疲れた日は、ひとりで静かに過ごすとエネルギーが回復する。", textEn: "Quiet time alone is how I recharge on days off or after tiring days." },
-  { id: "q6", axis: "SN", dir: "N", text: "「もしこうだったら？」と未来の可能性や空想を広げるのが好きだ。", textEn: "I love imagining \"what if\" scenarios and future possibilities." },
-  { id: "q7", axis: "TF", dir: "F", text: "誰かが落ち込んでいると、解決策より先に気持ちへ寄り添いたくなる。", textEn: "When someone is upset, I empathize first before offering solutions." },
-  { id: "q8", axis: "JP", dir: "P", text: "予定がガチガチに決まっているより、その場の流れで柔軟に動く方が心地よい。", textEn: "I prefer staying flexible and going with the flow over strict schedules." },
-  { id: "q9", axis: "EI", dir: "E", text: "にぎやかなイベントやグループ活動にいると、自然と気分が高まる。", textEn: "Lively events and group activities naturally boost my mood." },
-  { id: "q10", axis: "SN", dir: "S", text: "手順や説明は、イメージやコンセプトより具体的なステップで知りたい。", textEn: "I prefer clear step-by-step instructions over big-picture metaphors." },
-  { id: "q11", axis: "TF", dir: "T", text: "良いアドバイスとは、多少厳しくても客観的で的確な改善点を伝えることだと思う。", textEn: "Good advice means giving honest, objective feedback even if it feels blunt." },
-  { id: "q12", axis: "JP", dir: "J", text: "締め切りやタスクは、ギリギリではなく余裕を持って終わらせておきたい。", textEn: "I prefer finishing tasks well ahead of deadlines rather than last minute." },
-  { id: "q13", axis: "EI", dir: "I", text: "自分の考えは、口に出す前に頭の中でじっくり整理しておきたい。", textEn: "I like organizing my thoughts quietly before sharing them out loud." },
-  { id: "q14", axis: "SN", dir: "N", text: "細かい部分よりも、全体のテーマや裏にある意味に目が向きやすい。", textEn: "I tend to notice the overall theme and deeper meaning before tiny details." },
-  { id: "q15", axis: "TF", dir: "F", text: "何かを決めるとき、「正しさ」と同じくらい「みんなが納得できるか」を気にする。", textEn: "When deciding, I weigh harmony and feelings as much as what is logically right." },
-  { id: "q16", axis: "JP", dir: "P", text: "急な予定変更やハプニングも、むしろワクワクして楽しめることが多い。", textEn: "Sudden changes or unexpected twists often excite me rather than stress me." },
-  { id: "q17", axis: "EI", dir: "E", text: "悩んだときは一人で抱え込むより、誰かと話しながら考えをまとめたい。", textEn: "When stuck, talking things through with others helps me find answers." },
-  { id: "q18", axis: "SN", dir: "S", text: "未知の方法を試すより、実績のある確実なやり方を選ぶことが多い。", textEn: "I usually trust proven, practical methods over untested experiments." },
-  { id: "q19", axis: "TF", dir: "T", text: "効率が悪かったり、筋道が通っていないルールには疑問を感じやすい。", textEn: "Rules that lack logic or efficiency quickly bother me." },
-  { id: "q20", axis: "JP", dir: "J", text: "結論を先送りにするより、早めに方向性を決めてスッキリしたい。", textEn: "I prefer making a decision early for clarity instead of keeping options open." }
+  {
+    id: "q1", axis: "EI", dir: "E",
+    text: "コミュニティ・デイの広場やポケモンセンターでは、周りのトレーナーに自分から声をかけて交流する方だ。",
+    textEn: "At a Community Day plaza or Pokémon Center, I happily strike up chats with fellow Trainers."
+  },
+  {
+    id: "q2", axis: "SN", dir: "S",
+    text: "バトルのパーティを組むとき、理想のコンボよりタイプ相性や耐久など確かな実数値・実績を重視する。",
+    textEn: "When building a battle team, I trust solid stats, type charts, and proven results over wild combo ideas."
+  },
+  {
+    id: "q3", axis: "TF", dir: "T",
+    text: "GBLのパーティを見直すとき、「推しへの愛」より環境への勝率や役割の合理性を優先して入れ替える。",
+    textEn: "When adjusting a GBL team, I prioritize meta win-rates and logical role balance over favorites."
+  },
+  {
+    id: "q4", axis: "JP", dir: "J",
+    text: "新しい地方へ旅立つ前やイベント前は、持ち物・ルート・育成計画をきっちり決めて出発する。",
+    textEn: "Before starting a new region or big event, I carefully plan items, routes, and training goals."
+  },
+  {
+    id: "q5", axis: "EI", dir: "I",
+    text: "長いレイドやイベントの後は、ポケモンキャンプで相棒とふたり静かに過ごすと元気が回復する。",
+    textEn: "After a busy event or raid day, relaxing quietly at camp with my partner recharges my energy."
+  },
+  {
+    id: "q6", axis: "SN", dir: "N",
+    text: "まだ見ぬメガシンカや新技を想像して、「もしこう使えたら面白そう！」と未来の戦略を描くのが好きだ。",
+    textEn: "I love imagining future Mega Evolutions or new moves and dreaming up \"what if\" strategies."
+  },
+  {
+    id: "q7", axis: "TF", dir: "F",
+    text: "ポケモンがジム戦やGBLで負けてしまったとき、敗因の分析より先に「よく頑張ったね」と労いたくなる。",
+    textEn: "When my Pokémon loses a battle, I want to cheer them up before analyzing what went wrong."
+  },
+  {
+    id: "q8", axis: "JP", dir: "P",
+    text: "旅の途中で気になる影や珍しいポケモンを見つけたら、予定ルートを外れてでも追いかける方だ。",
+    textEn: "If I spot a rare silhouette off-path, I gladly ditch my itinerary to chase the surprise."
+  },
+  {
+    id: "q9", axis: "EI", dir: "E",
+    text: "みんなで集まるレイドバトルやGOフェスのようなにぎやかな会場にいると、自然とテンションが上がる。",
+    textEn: "Big group raids and bustling festivals like GO Fest naturally energize me."
+  },
+  {
+    id: "q10", axis: "SN", dir: "S",
+    text: "新しいカップやルールを覚えるときは、全体の雰囲気より「おすすめ技・立ち回り手順」を具体的に知りたい。",
+    textEn: "When learning a new cup, I want concrete movesets and step-by-step plays rather than vague concepts."
+  },
+  {
+    id: "q11", axis: "TF", dir: "T",
+    text: "フレンドからパーティ相談をされたら、気を遣うより率直に弱点や改善点を伝えるのが本当の優しさだと思う。",
+    textEn: "When a friend asks for team feedback, pointing out weak spots honestly is the best help I can give."
+  },
+  {
+    id: "q12", axis: "JP", dir: "J",
+    text: "リーグの切り替えやボックス整理は、ギリギリに慌てるより前もって終わらせておきたい。",
+    textEn: "I like organizing my Pokémon storage and preparing teams well before a new league begins."
+  },
+  {
+    id: "q13", axis: "EI", dir: "I",
+    text: "勝負の一手や大事な交代を決めるときは、誰かに相談するより頭の中でじっくり考えてから動きたい。",
+    textEn: "Before making a big battle swap or call, I prefer thinking it through quietly in my own head."
+  },
+  {
+    id: "q14", axis: "SN", dir: "N",
+    text: "図鑑を眺めていると、数値や生態データより「この子の背景にある物語やロマン」に惹かれやすい。",
+    textEn: "When browsing the Pokédex, the hidden lore and story behind a Pokémon grab me more than numbers."
+  },
+  {
+    id: "q15", axis: "TF", dir: "F",
+    text: "どのイベントや交換をするか決めるとき、お得さだけでなく「一緒に遊ぶみんなが楽しめるか」を大切にする。",
+    textEn: "When choosing raids or trades, making sure everyone has fun matters as much as efficiency."
+  },
+  {
+    id: "q16", axis: "JP", dir: "P",
+    text: "対戦で想定外の初手やマイナー構築が飛んできても、焦るより「面白そう！」と燃えることが多い。",
+    textEn: "Facing an unexpected spicy lead or surprise team excites me instead of stressing me out."
+  },
+  {
+    id: "q17", axis: "EI", dir: "E",
+    text: "連敗して悩んだときは、一人で反省するより仲間と話しながらパーティの答えを見つけたい。",
+    textEn: "After a losing streak, talking things over with fellow Trainers helps me bounce back fastest."
+  },
+  {
+    id: "q18", axis: "SN", dir: "S",
+    text: "ランク上げの本番では、まだ試されていない奇策パより、世界ランカー実績のある王道パーティを選びやすい。",
+    textEn: "When climbing ranks, I trust proven top-ranker teams over untested experimental picks."
+  },
+  {
+    id: "q19", axis: "TF", dir: "T",
+    text: "シールド管理や交代タイマーなど、無駄のない立ち回りや合理的な戦術に美しさを感じる。",
+    textEn: "Clean shield management, optimal swap timing, and crisp tactical logic genuinely thrill me."
+  },
+  {
+    id: "q20", axis: "JP", dir: "J",
+    text: "育成候補が何匹もいると迷い続けるより、早めに軸の1匹を決めて育て切りたい。",
+    textEn: "When juggling multiple candidates, I prefer committing to one core Pokémon early and building it up."
+  }
 ];
 
 // グループ定義
@@ -47,9 +127,8 @@ const GROUP_META = {
   SP: { ja: "探検家", en: "Explorer", main: "#ad7728", bg: "#fdf5e6", border: "#ebd1a2" }
 };
 
-// 全16タイプ × 各10匹（計160匹・重複なし）
-// pref: [E/I, S/N, T/F, J/P] の優位側パーセンテージ目安（52〜96）
-// 診断スコアとの距離が近い上位3匹を自動選出します
+// 全16タイプ × 相棒10匹（計160匹）＋ 添付一覧のGBLオススメ構築16パーティ（1対1対応）
+// gblTeam.members: [初手 Lead, 引先 Safe Swap, ラスイチ Closer]
 const MBTI_TYPES = {
   INTJ: {
     group: "NT",
@@ -59,6 +138,17 @@ const MBTI_TYPES = {
     summaryEn: "An independent strategist with long-term vision. You spot patterns quietly and reach ambitious goals your own way.",
     strengths: ["戦略思考", "高い集中力", "揺るがない信念"],
     compatible: ["ENFP", "ENTP"],
+    gblTeam: {
+      tag: "スーパーリーグ・メガ版（爆勝ちパ#4）",
+      tagEn: "Great League: Mega Edition (#4)",
+      synergyJa: "初手メルメタルで格闘・地面を誘って退き、万能引先メガヤミラミで展開を掌握。最後は高火力シャドウスターミーでシールド上から詰め切る知略構築。",
+      synergyEn: "Melmetal baits out Ground/Fighting so Mega Sableye controls mid-game, setting up Shadow Starmie to sweep late.",
+      members: [
+        { role: "lead", roleJa: "初手", roleEn: "Lead", id: 809, nameJa: "メルメタル", nameEn: "Melmetal" },
+        { role: "swap", roleJa: "引先", roleEn: "Safe Swap", id: 10066, fallbackId: 302, nameJa: "メガヤミラミ", nameEn: "Mega Sableye", isMega: true },
+        { role: "closer", roleJa: "ラスイチ", roleEn: "Closer", id: 121, nameJa: "スターミー", nameEn: "Shadow Starmie", isShadow: true }
+      ]
+    },
     partners: [
       { id: 150, nameJa: "ミュウツー", nameEn: "Mewtwo", pref: [92, 88, 92, 84], reasonJa: "圧倒的な知性と自立心で、高みを目指して孤高に歩む姿がそっくり。", reasonEn: "Independent intellect walking its own path toward mastery." },
       { id: 376, nameJa: "メタグロス", nameEn: "Metagross", pref: [74, 72, 95, 92], reasonJa: "スパコン並みの計算力と冷静さで最適解を導き出す名参謀。", reasonEn: "A supercomputer brain solving complex challenges calmly." },
@@ -80,6 +170,17 @@ const MBTI_TYPES = {
     summaryEn: "Driven by endless curiosity and logic. You love breaking down how things work to spark inventive ideas.",
     strengths: ["独創的な発想", "客観的な分析", "知的好奇心"],
     compatible: ["ENTJ", "ENFJ"],
+    gblTeam: {
+      tag: "スーパーリーグ・メガ版（爆勝ちパ#10）",
+      tagEn: "Great League: Mega Edition (#10)",
+      synergyJa: "パンプジンが苦手な地面を完封し、裏のシビビール＆パルスワンの電気2枚（ABB）で意表を突くギミック構築。あなをほる追加のパルスワンで鋼・毒にも圧力をかけられる。",
+      synergyEn: "Gourgeist shuts down Ground threats while Eelektrik and Dig-upgraded Boltund form a clever Electric ABB backline.",
+      members: [
+        { role: "lead", roleJa: "初手", roleEn: "Lead", id: 711, nameJa: "パンプジン", nameEn: "Gourgeist" },
+        { role: "swap", roleJa: "引先", roleEn: "Safe Swap", id: 603, nameJa: "シビビール", nameEn: "Eelektrik" },
+        { role: "closer", roleJa: "ラスイチ", roleEn: "Closer", id: 836, nameJa: "パルスワン", nameEn: "Boltund" }
+      ]
+    },
     partners: [
       { id: 479, nameJa: "ロトム", nameEn: "Rotom", pref: [62, 86, 78, 88], reasonJa: "あらゆる仕組みに興味津々で、型にはまらない自由な発想がベストマッチ。", reasonEn: "Endlessly curious about gadgets and unconventional possibilities." },
       { id: 199, nameJa: "ヤドキング", nameEn: "Slowking", pref: [86, 82, 88, 64], reasonJa: "マイペースに真理を探究し続ける、穏やかで知的な相棒。", reasonEn: "A calm, eccentric thinker exploring mysteries at its own pace." },
@@ -101,6 +202,17 @@ const MBTI_TYPES = {
     summaryEn: "A bold, decisive leader who turns big goals into action. Your drive rallies people and breaks through obstacles.",
     strengths: ["決断力", "統率力", "目標達成力"],
     compatible: ["INTP", "INFP"],
+    gblTeam: {
+      tag: "スーパーリーグ・メガ版（爆勝ちパ#6）",
+      tagEn: "Great League: Mega Edition (#6)",
+      synergyJa: "シャドウサザンドラの弱点であるフェアリー・格闘・虫を、アーマーガアとシャドウアローラガラガラの裏2枚が完封。圧倒的火力でテンポを支配する攻撃的ABC構築。",
+      synergyEn: "Corviknight and Shadow Alolan Marowak completely cover Shadow Hydreigon's weaknesses to dominate tempo.",
+      members: [
+        { role: "lead", roleJa: "初手", roleEn: "Lead", id: 635, nameJa: "サザンドラ", nameEn: "Shadow Hydreigon", isShadow: true },
+        { role: "swap", roleJa: "引先", roleEn: "Safe Swap", id: 823, nameJa: "アーマーガア", nameEn: "Corviknight" },
+        { role: "closer", roleJa: "ラスイチ", roleEn: "Closer", id: 10115, fallbackId: 105, nameJa: "Aガラガラ", nameEn: "Shadow A. Marowak", isShadow: true }
+      ]
+    },
     partners: [
       { id: 395, nameJa: "エンペルト", nameEn: "Empoleon", pref: [72, 68, 82, 92], reasonJa: "気高い誇りと的確な判断力で群れを導く、王道のリーダー気質。", reasonEn: "Leads with regal pride, composure, and decisive command." },
       { id: 384, nameJa: "レックウザ", nameEn: "Rayquaza", pref: [86, 94, 88, 88], reasonJa: "高い視座から全体を俯瞰し、乱れた場を収める圧倒的存在感。", reasonEn: "Surveys the big picture from above and restores order." },
@@ -122,6 +234,17 @@ const MBTI_TYPES = {
     summaryEn: "Quick-witted, playful, and bursting with ideas. You enjoy clever debates and inventing fresh angles.",
     strengths: ["切り返しの速さ", "柔軟な発想", "恐れぬ挑戦心"],
     compatible: ["INFJ", "INTJ"],
+    gblTeam: {
+      tag: "スーパーリーグ・メガ版（爆勝ちパ#12）",
+      tagEn: "Great League: Mega Edition (#12)",
+      synergyJa: "シャドウハクリューで草・電気を牽制し、環境読みの「かみつく」搭載カメックス＆ドヒドイデの水2枚でゴースト・エスパーを奇襲する発想力バツグンの構築。",
+      synergyEn: "Shadow Dragonair pressures Grass/Electric while Bite Blastoise and Bite Toxapex catch Ghosts and Psychics off guard.",
+      members: [
+        { role: "lead", roleJa: "初手", roleEn: "Lead", id: 148, nameJa: "ハクリュー", nameEn: "Shadow Dragonair", isShadow: true },
+        { role: "swap", roleJa: "引先", roleEn: "Safe Swap", id: 9, nameJa: "カメックス", nameEn: "Blastoise", moveBadge: "かみつく", moveBadgeEn: "Bite" },
+        { role: "closer", roleJa: "ラスイチ", roleEn: "Closer", id: 748, nameJa: "ドヒドイデ", nameEn: "Toxapex", moveBadge: "かみつく", moveBadgeEn: "Bite" }
+      ]
+    },
     partners: [
       { id: 94, nameJa: "ゲンガー", nameEn: "Gengar", pref: [86, 84, 82, 90], reasonJa: "いたずら心とキレのあるセンスで、退屈な日常をワクワクに変える相棒。", reasonEn: "Brings mischievous wit and sparks to every dull moment." },
       { id: 571, nameJa: "ゾロアーク", nameEn: "Zoroark", pref: [72, 92, 88, 84], reasonJa: "相手の裏をかく鮮やかなトリックと変幻自在な発想がリンク。", reasonEn: "A clever strategist mastering illusions and surprises." },
@@ -143,6 +266,17 @@ const MBTI_TYPES = {
     summaryEn: "A thoughtful idealist with deep empathy and quiet conviction. You read beneath the surface and champion meaningful change.",
     strengths: ["深い共感力", "本質への洞察", "誠実な信念"],
     compatible: ["ENTP", "ENFP"],
+    gblTeam: {
+      tag: "スーパーリーグ・メガ版（爆勝ちパ#15）",
+      tagEn: "Great League: Mega Edition (#15)",
+      synergyJa: "メガピクシーが苦手な毒・鋼をヌオーが受け止め、引先シャドウヤルキモノでテンポを整える王道の補完。静かな堅実さと終盤の決定力を両立。",
+      synergyEn: "Quagsire shields Mega Clefable from Steel and Poison, while Shadow Vigoroth stabilizes the swap game.",
+      members: [
+        { role: "lead", roleJa: "初手", roleEn: "Lead", id: 10278, fallbackId: 36, nameJa: "メガピクシー", nameEn: "Mega Clefable", isMega: true },
+        { role: "swap", roleJa: "引先", roleEn: "Safe Swap", id: 288, nameJa: "ヤルキモノ", nameEn: "Shadow Vigoroth", isShadow: true },
+        { role: "closer", roleJa: "ラスイチ", roleEn: "Closer", id: 195, nameJa: "ヌオー", nameEn: "Quagsire" }
+      ]
+    },
     partners: [
       { id: 282, nameJa: "サーナイト", nameEn: "Gardevoir", pref: [78, 88, 92, 86], reasonJa: "相手の想いに敏感に寄り添い、大切な人を守り抜く優しさと強さ。", reasonEn: "Deeply attuned to emotions and fiercely protective of allies." },
       { id: 196, nameJa: "エーフィ", nameEn: "Espeon", pref: [84, 92, 74, 82], reasonJa: "小さな変化を先読みする直感と、凛とした忠誠心がぴったり。", reasonEn: "Reads subtle shifts intuitively with serene loyalty." },
@@ -164,6 +298,17 @@ const MBTI_TYPES = {
     summaryEn: "A gentle dreamer guided by personal values and vivid imagination. Quiet outside, yet deeply passionate within.",
     strengths: ["繊細な感性", "豊かな創造力", "心の温かさ"],
     compatible: ["ENFJ", "ENTJ"],
+    gblTeam: {
+      tag: "スーパーリーグ・メガ版（爆勝ちパ#5）",
+      tagEn: "Great League: Mega Edition (#5)",
+      synergyJa: "ドラゴン（チルタリス）・毒フェアリー（Sガラルマタドガス）・水地面（Sヌオー）が弱点を綺麗に補い合う調和美バツグンの3体。氷・岩・鋼を裏の2枚で広くカバー。",
+      synergyEn: "Altaria pairs harmoniously with Shadow Galarian Weezing and Shadow Quagsire to patch up Ice, Fairy, and Steel matchups.",
+      members: [
+        { role: "lead", roleJa: "初手", roleEn: "Lead", id: 334, nameJa: "チルタリス", nameEn: "Altaria" },
+        { role: "swap", roleJa: "引先", roleEn: "Safe Swap", id: 10167, fallbackId: 110, nameJa: "Gマタドガス", nameEn: "Shadow G. Weezing", isShadow: true },
+        { role: "closer", roleJa: "ラスイチ", roleEn: "Closer", id: 195, nameJa: "ヌオー", nameEn: "Shadow Quagsire", isShadow: true }
+      ]
+    },
     partners: [
       { id: 778, nameJa: "ミミッキュ", nameEn: "Mimikyu", pref: [92, 88, 92, 82], reasonJa: "本当の気持ちをそっと抱えつつ、誰かと心を通わせたい優しさが重なる。", reasonEn: "Tender-hearted, imaginative, and wishing for genuine connection." },
       { id: 280, nameJa: "ラルトス", nameEn: "Ralts", pref: [84, 78, 95, 70], reasonJa: "人の感情に繊細に共鳴し、温かい場所に自然と惹かれる相棒。", reasonEn: "Feels emotions deeply and blooms around kindness." },
@@ -185,6 +330,17 @@ const MBTI_TYPES = {
     summaryEn: "A warm, inspiring motivator who brings out the best in everyone and unites teams around shared hope.",
     strengths: ["人を惹きつける力", "思いやり", "前向きな推進力"],
     compatible: ["INFP", "ISFP"],
+    gblTeam: {
+      tag: "スーパーリーグ・メガ版（爆勝ちパ#13）",
+      tagEn: "Great League: Mega Edition (#13)",
+      synergyJa: "環境上位のピクシーが先陣を切り、シャドウヤルキモノで鋼や格闘の引き先を捌き、最後はトップメタのメガヤミラミで締めくくる主人公感のある王道連携パ。",
+      synergyEn: "Top-tier Clefable leads boldly while Shadow Vigoroth pivots into Mega Sableye for a reliable closing push.",
+      members: [
+        { role: "lead", roleJa: "初手", roleEn: "Lead", id: 36, nameJa: "ピクシー", nameEn: "Clefable" },
+        { role: "swap", roleJa: "引先", roleEn: "Safe Swap", id: 288, nameJa: "ヤルキモノ", nameEn: "Shadow Vigoroth", isShadow: true },
+        { role: "closer", roleJa: "ラスイチ", roleEn: "Closer", id: 10066, fallbackId: 302, nameJa: "メガヤミラミ", nameEn: "Mega Sableye", isMega: true }
+      ]
+    },
     partners: [
       { id: 468, nameJa: "トゲキッス", nameEn: "Togekiss", pref: [84, 86, 92, 86], reasonJa: "争いのない調和を好み、みんなの輪に幸運と安心をもたらす存在。", reasonEn: "Brings harmony and uplifting energy wherever people unite." },
       { id: 700, nameJa: "ニンフィア", nameEn: "Sylveon", pref: [88, 74, 94, 72], reasonJa: "柔らかな気配りで場を和ませ、自然と絆を深めていく相棒。", reasonEn: "Soothes tension effortlessly and strengthens heartfelt bonds." },
@@ -206,6 +362,17 @@ const MBTI_TYPES = {
     summaryEn: "A spirited enthusiast who lights up rooms with curiosity and warmth, finding exciting possibilities everywhere.",
     strengths: ["あふれる好奇心", "共感力と社交性", "発想の広がり"],
     compatible: ["INFJ", "INTJ"],
+    gblTeam: {
+      tag: "スーパーリーグ・メガ版（爆勝ちパ#11）",
+      tagEn: "Great League: Mega Edition (#11)",
+      synergyJa: "高耐久デオキシス(D)からフェアリー打点のピクシーへ繋ぎ、ブレイズキック習得で強化されたメガムクホークが空から一気に決めるワクワク全開の構築。",
+      synergyEn: "Defense Deoxys anchors lead battles while Clefable softens threats for Mega Staraptor's explosive endgame sweep.",
+      members: [
+        { role: "lead", roleJa: "初手", roleEn: "Lead", id: 10002, fallbackId: 386, nameJa: "デオキシス(D)", nameEn: "Deoxys (Def)" },
+        { role: "swap", roleJa: "引先", roleEn: "Safe Swap", id: 36, nameJa: "ピクシー", nameEn: "Clefable" },
+        { role: "closer", roleJa: "ラスイチ", roleEn: "Closer", id: 10308, fallbackId: 398, nameJa: "メガムクホーク", nameEn: "Mega Staraptor", isMega: true }
+      ]
+    },
     partners: [
       { id: 133, nameJa: "イーブイ", nameEn: "Eevee", pref: [84, 90, 86, 88], reasonJa: "どんな未来へも進化できる無限の可能性と愛らしさがそのまま重なる。", reasonEn: "Bursting with adaptability, curiosity, and infinite potential." },
       { id: 151, nameJa: "ミュウ", nameEn: "Mew", pref: [88, 95, 82, 94], reasonJa: "遊び心たっぷりに世界中を飛び回る、純粋なワクワク感の象徴。", reasonEn: "Playful wonder chasing joy and discovery everywhere." },
@@ -227,6 +394,17 @@ const MBTI_TYPES = {
     summaryEn: "Dependable, methodical, and deeply responsible. Your steady consistency earns lasting trust from those around you.",
     strengths: ["高い責任感", "緻密な計画性", "ブレない堅実さ"],
     compatible: ["ESFP", "ESTP"],
+    gblTeam: {
+      tag: "スーパーリーグ・メガ版（前半の採用1位パ）",
+      tagEn: "Great League: Mega Edition (#1 Most Used)",
+      synergyJa: "世界ランカー採用1位の王道構築。シャドウガラガラが鋼・炎をどろかけで削り、高耐久ノコッチとドオーで着実に相手を追い詰める圧倒的安定感。",
+      synergyEn: "Top-used core: Shadow Marowak pressures Steels/Fires while bulky Dunsparce and Clodsire close steadily.",
+      members: [
+        { role: "lead", roleJa: "初手", roleEn: "Lead", id: 105, nameJa: "ガラガラ", nameEn: "Shadow Marowak", isShadow: true },
+        { role: "swap", roleJa: "引先", roleEn: "Safe Swap", id: 206, nameJa: "ノコッチ", nameEn: "Dunsparce" },
+        { role: "closer", roleJa: "ラスイチ", roleEn: "Closer", id: 980, nameJa: "ドオー", nameEn: "Clodsire" }
+      ]
+    },
     partners: [
       { id: 9, nameJa: "カメックス", nameEn: "Blastoise", pref: [76, 84, 82, 90], reasonJa: "どっしり構えて着実に任務をやり遂げる、頼りがいのある守護神。", reasonEn: "Rock-solid, disciplined, and always ready when needed." },
       { id: 306, nameJa: "ボスゴドラ", nameEn: "Aggron", pref: [86, 90, 88, 92], reasonJa: "自分の縄張りを地道に整え、責任を持って守り抜く職人気質。", reasonEn: "Diligently maintains and protects what matters most." },
@@ -248,6 +426,17 @@ const MBTI_TYPES = {
     summaryEn: "A warm, attentive protector who supports loved ones quietly. Your steady kindness makes people feel truly safe.",
     strengths: ["細やかな気配り", "誠実なサポート", "粘り強さ"],
     compatible: ["ESTP", "ESFP"],
+    gblTeam: {
+      tag: "スーパーリーグ・メガ版（爆勝ちパ#1）",
+      tagEn: "Great League: Mega Edition (#1)",
+      synergyJa: "シャドウAベトベトンの唯一の弱点（地面）をオニシズクモがしっかり受け止め、電気や岩に強いシャドウヌオーで締めくくる、互いに弱点を守り合う安心の補完構築。",
+      synergyEn: "Araquanid shields Shadow Alolan Muk from Ground attacks, while Shadow Quagsire stops Electric and Rock threats.",
+      members: [
+        { role: "lead", roleJa: "初手", roleEn: "Lead", id: 10113, fallbackId: 89, nameJa: "Aベトベトン", nameEn: "Shadow A. Muk", isShadow: true },
+        { role: "swap", roleJa: "引先", roleEn: "Safe Swap", id: 752, nameJa: "オニシズクモ", nameEn: "Araquanid" },
+        { role: "closer", roleJa: "ラスイチ", roleEn: "Closer", id: 195, nameJa: "ヌオー", nameEn: "Shadow Quagsire", isShadow: true }
+      ]
+    },
     partners: [
       { id: 242, nameJa: "ハピナス", nameEn: "Blissey", pref: [76, 82, 94, 86], reasonJa: "困っている人を見逃さず、惜しみなく優しさを分け与える癒やしの象徴。", reasonEn: "Radiates unconditional care and heals weary hearts." },
       { id: 876, nameJa: "イエッサン", nameEn: "Indeedee", pref: [88, 86, 84, 92], reasonJa: "相手の求めていることを先回りして支える、究極の気配り上手。", reasonEn: "Anticipates others' needs with calm, thoughtful service." },
@@ -269,6 +458,17 @@ const MBTI_TYPES = {
     summaryEn: "An organized, results-driven leader who values clarity and action. You keep teams on track and deliver real results.",
     strengths: ["段取りの良さ", "明確な判断", "頼れるリーダーシップ"],
     compatible: ["ISFP", "ISTP"],
+    gblTeam: {
+      tag: "スーパーリーグ・メガ版（爆勝ちパ#3）",
+      tagEn: "Great League: Mega Edition (#3)",
+      synergyJa: "初手ホルードが地面・岩・電気を圧倒し、メルメタルの鋼圧力でフェアリーや飛行を管理。ラスイチは格闘とゴーストに強いヨノワールが確実に仕留める実務派構築。",
+      synergyEn: "Diggersby anchors lead coverage, Melmetal pressures Fairies and Flyers, and Dusknoir cleans up late with clear roles.",
+      members: [
+        { role: "lead", roleJa: "初手", roleEn: "Lead", id: 660, nameJa: "ホルード", nameEn: "Diggersby" },
+        { role: "swap", roleJa: "引先", roleEn: "Safe Swap", id: 809, nameJa: "メルメタル", nameEn: "Melmetal" },
+        { role: "closer", roleJa: "ラスイチ", roleEn: "Closer", id: 477, nameJa: "ヨノワール", nameEn: "Dusknoir" }
+      ]
+    },
     partners: [
       { id: 823, nameJa: "アーマーガア", nameEn: "Corviknight", pref: [78, 86, 84, 92], reasonJa: "的確な仕事ぶりで空の交通を支える、信頼と規律の象徴。", reasonEn: "Reliable, sharp, and trusted to keep everything running smoothly." },
       { id: 68, nameJa: "カイリキー", nameEn: "Machamp", pref: [90, 82, 88, 84], reasonJa: "鍛え上げた規律とパワーで、難しい課題も真正面から片づける相棒。", reasonEn: "Tackles tough challenges head-on with disciplined strength." },
@@ -290,6 +490,17 @@ const MBTI_TYPES = {
     summaryEn: "A caring, sociable host who brings warmth and harmony. You love seeing everyone included and smiling together.",
     strengths: ["高い協調性", "面倒見の良さ", "場づくりが得意"],
     compatible: ["ISTP", "ISFP"],
+    gblTeam: {
+      tag: "スーパーリーグ・メガ版（爆勝ちパ#8）",
+      tagEn: "Great League: Mega Edition (#8)",
+      synergyJa: "シャドウガラガラが鋼・毒を抑え、万能クッション役のピクシーがドラゴン・悪を丁寧に処理。整った場へメガスターミーを投げて華やかに勝利を掴む連携パ。",
+      synergyEn: "Shadow Marowak clears Steels/Poisons and Clefable absorbs Dragon/Dark pressure so Mega Starmie shines late.",
+      members: [
+        { role: "lead", roleJa: "初手", roleEn: "Lead", id: 105, nameJa: "ガラガラ", nameEn: "Shadow Marowak", isShadow: true },
+        { role: "swap", roleJa: "引先", roleEn: "Safe Swap", id: 36, nameJa: "ピクシー", nameEn: "Clefable" },
+        { role: "closer", roleJa: "ラスイチ", roleEn: "Closer", id: 10280, fallbackId: 121, nameJa: "メガスターミー", nameEn: "Mega Starmie", isMega: true }
+      ]
+    },
     partners: [
       { id: 131, nameJa: "ラプラス", nameEn: "Lapras", pref: [76, 82, 92, 86], reasonJa: "仲間を優しく背中に乗せて運ぶような、包容力と協力精神の塊。", reasonEn: "Gentle, welcoming, and loves guiding companions safely together." },
       { id: 181, nameJa: "デンリュウ", nameEn: "Ampharos", pref: [84, 74, 86, 88], reasonJa: "迷った人にも届く温かい光を灯し、みんなを導く安心の目印。", reasonEn: "A warm beacon lighting the way for friends and travelers." },
@@ -311,6 +522,17 @@ const MBTI_TYPES = {
     summaryEn: "A cool-headed problem solver who masters tools and challenges hands-on. Calm under pressure, you let actions speak.",
     strengths: ["冷静な判断力", "器用な対応力", "ピンチに強い"],
     compatible: ["ESFJ", "ESTJ"],
+    gblTeam: {
+      tag: "スーパーリーグ・メガ版（爆勝ちパ#2）",
+      tagEn: "Great League: Mega Edition (#2)",
+      synergyJa: "シャドウヤミラミが苦手なフェアリーをアーマーガアが受け止め、トリプルアクセル＆かみなりパンチ持ちのミミロップが高速技範囲で相手を捌く職人気質パ。",
+      synergyEn: "Corviknight shields Shadow Sableye from Fairies while versatile Lopunny dismantles shields with icy and electric coverage.",
+      members: [
+        { role: "lead", roleJa: "初手", roleEn: "Lead", id: 302, nameJa: "ヤミラミ", nameEn: "Shadow Sableye", isShadow: true },
+        { role: "swap", roleJa: "引先", roleEn: "Safe Swap", id: 428, nameJa: "ミミロップ", nameEn: "Lopunny" },
+        { role: "closer", roleJa: "ラスイチ", roleEn: "Closer", id: 823, nameJa: "アーマーガア", nameEn: "Corviknight" }
+      ]
+    },
     partners: [
       { id: 658, nameJa: "ゲッコウガ", nameEn: "Greninja", pref: [86, 82, 90, 92], reasonJa: "無駄のない動きと研ぎ澄まされた判断で任務をこなす、孤高の名手。", reasonEn: "Sleek, sharp, and adapts instantaneously in the heat of action." },
       { id: 197, nameJa: "ブラッキー", nameEn: "Umbreon", pref: [92, 76, 82, 74], reasonJa: "静かに周囲を観察し、いざというときに抜群の安定感を見せる相棒。", reasonEn: "Quietly observant, independent, and steady in the dark." },
@@ -332,6 +554,17 @@ const MBTI_TYPES = {
     summaryEn: "A gentle, creative spirit who lives in the moment and follows authentic taste, beauty, and quiet curiosity.",
     strengths: ["独自の美意識", "自然な優しさ", "柔軟な適応力"],
     compatible: ["ESFJ", "ENFJ"],
+    gblTeam: {
+      tag: "スーパーリーグ・メガ版（爆勝ちパ#9）",
+      tagEn: "Great League: Mega Edition (#9)",
+      synergyJa: "軽快なミミロップとメガヤミラミで相手のシールドとゴーストを誘導し、最後は高火力「ねんりき」搭載シャドウサーナイトの美学ある一撃で押し切る個性派構築。",
+      synergyEn: "Lopunny and Mega Sableye lure shields and Ghosts so Confusion Shadow Gardevoir can carve through the endgame.",
+      members: [
+        { role: "lead", roleJa: "初手", roleEn: "Lead", id: 428, nameJa: "ミミロップ", nameEn: "Lopunny" },
+        { role: "swap", roleJa: "引先", roleEn: "Safe Swap", id: 10066, fallbackId: 302, nameJa: "メガヤミラミ", nameEn: "Mega Sableye", isMega: true },
+        { role: "closer", roleJa: "ラスイチ", roleEn: "Closer", id: 282, nameJa: "サーナイト", nameEn: "Shadow Gardevoir", isShadow: true, moveBadge: "ねんりき", moveBadgeEn: "Confusion" }
+      ]
+    },
     partners: [
       { id: 470, nameJa: "リーフィア", nameEn: "Leafeon", pref: [82, 84, 86, 78], reasonJa: "自然の空気を楽しみ、マイペースに心地よい時間を選ぶ穏やかな感性。", reasonEn: "Peaceful, grounded, and thrives in harmony with nature." },
       { id: 235, nameJa: "ドーブル", nameEn: "Smeargle", pref: [70, 92, 82, 92], reasonJa: "自分の感性をそのまま色や表現に乗せて描く、生粋のアーティスト。", reasonEn: "A true creator expressing authentic feelings through art." },
@@ -353,6 +586,17 @@ const MBTI_TYPES = {
     summaryEn: "A daring action-taker who thrives in the moment. With sharp reflexes and bold energy, you turn risks into wins.",
     strengths: ["圧倒的な行動力", "度胸と瞬発力", "現実的な機転"],
     compatible: ["ISFJ", "ISTJ"],
+    gblTeam: {
+      tag: "スーパーリーグ・メガ版（爆勝ちパ#7）",
+      tagEn: "Great League: Mega Edition (#7)",
+      synergyJa: "シャドウカイリキーが初手から強気に圧をかけ、引先ヤルキモノでフェアリー・ゴーストを釣り出してから、シャドウデカヌチャンで切り返す速攻アタッカー構築。",
+      synergyEn: "Shadow Machamp applies immediate pressure while Vigoroth baits Fairies/Ghosts for Shadow Tinkaton to crush.",
+      members: [
+        { role: "lead", roleJa: "初手", roleEn: "Lead", id: 68, nameJa: "カイリキー", nameEn: "Shadow Machamp", isShadow: true },
+        { role: "swap", roleJa: "引先", roleEn: "Safe Swap", id: 288, nameJa: "ヤルキモノ", nameEn: "Vigoroth" },
+        { role: "closer", roleJa: "ラスイチ", roleEn: "Closer", id: 959, nameJa: "デカヌチャン", nameEn: "Shadow Tinkaton", isShadow: true }
+      ]
+    },
     partners: [
       { id: 6, nameJa: "リザードン", nameEn: "Charizard", pref: [88, 86, 84, 82], reasonJa: "高い壁ほど燃えて挑みかかる、王道にして豪快なチャレンジャー。", reasonEn: "Boldly rises to tough rivals and high-stakes thrills." },
       { id: 815, nameJa: "エースバーン", nameEn: "Cinderace", pref: [92, 82, 76, 90], reasonJa: "テンポの良いフットワークと熱い勝負勘で場を一気に沸かせる相棒。", reasonEn: "Fast, fearless, and lights up every competitive arena." },
@@ -374,6 +618,17 @@ const MBTI_TYPES = {
     summaryEn: "A vibrant performer who brings joy to the present moment. Your warmth and flair turn ordinary days into celebrations.",
     strengths: ["抜群の明るさ", "高い表現力", "人を楽しませる力"],
     compatible: ["ISTJ", "ISFJ"],
+    gblTeam: {
+      tag: "スーパーリーグ・メガ版（爆勝ちパ#14）",
+      tagEn: "Great League: Mega Edition (#14)",
+      synergyJa: "エレブー初手の電撃奇襲から入り、苦手な地面はチルタリスが、岩や炎はシャドウヌオーがフォロー。水・飛行・毒環境を爽快に吹き飛ばすエンタメ構築。",
+      synergyEn: "Electabuzz kicks off with electric surprise while Altaria handles Ground and Shadow Quagsire covers Rock and Fire.",
+      members: [
+        { role: "lead", roleJa: "初手", roleEn: "Lead", id: 125, nameJa: "エレブー", nameEn: "Electabuzz" },
+        { role: "swap", roleJa: "引先", roleEn: "Safe Swap", id: 195, nameJa: "ヌオー", nameEn: "Shadow Quagsire", isShadow: true },
+        { role: "closer", roleJa: "ラスイチ", roleEn: "Closer", id: 334, nameJa: "チルタリス", nameEn: "Altaria" }
+      ]
+    },
     partners: [
       { id: 25, nameJa: "ピカチュウ", nameEn: "Pikachu", pref: [90, 82, 86, 84], reasonJa: "圧倒的な親しみやすさとエネルギーで、一瞬にしてみんなの心を掴む主役。", reasonEn: "Unstoppable charm and energy that wins every heart instantly." },
       { id: 39, nameJa: "プリン", nameEn: "Jigglypuff", pref: [84, 72, 92, 78], reasonJa: "歌って表現することが大好きで、スポットライトが似合う愛嬌たっぷりな相棒。", reasonEn: "Loves performing and steals the spotlight with adorable flair." },
