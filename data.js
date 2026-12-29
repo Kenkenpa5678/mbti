@@ -607,4 +607,39 @@ const MBTI_TYPES = {
       { id: 260, nameJa: "ラグラージ", nameEn: "Swampert", pref: [66, 88, 82, 68], reasonJa: "荒波の中でも冷静にバランスを取り、着実に前へ進む実力者。", reasonEn: "Stays grounded and adaptable even when conditions shift fast." },
       { id: 130, nameJa: "ギャラドス", nameEn: "Gyarados", pref: [94, 78, 94, 88], reasonJa: "桁違いの勢いと度胸でどんな逆境も吹き飛ばすダイナミック型。", reasonEn: "Surges forward with daring energy and raw momentum." },
       { id: 214, nameJa: "ヘラクロス", nameEn: "Heracross", pref: [64, 68, 70, 64], reasonJa: "裏表なく真っ直ぐぶつかり、楽しむときは全力で楽しむ好漢タイプ。", reasonEn: "Straightforward, cheerful, and loves an honest challenge." },
-      { id: 727, nameJa: "ガオガエン", nameEn: "Incineroar", pref: [90, 70, 78, 72], reasonJa: "会場が沸くほど力を発揮する、度胸とサービス精神あふれる闘士
+      { id: 727, nameJa: "ガオガエン", nameEn: "Incineroar", pref: [90, 70, 78, 72], reasonJa: "会場が沸くほど力を発揮する、度胸とサービス精神あふれる闘士。", reasonEn: "Feeds off crowd energy with bold, thrilling confidence." }
+    ]
+  },
+  ESFP: {
+    group: "SP",
+    titleJa: "エンターテイナー",
+    titleEn: "Entertainer",
+    summaryJa: "「今この瞬間」を全身で楽しみ、周囲へ笑顔を広げる人気者。持ち前の明るさと表現力で、どんな場も華やかに彩ります。",
+    summaryEn: "A vibrant performer who brings joy to the present moment. Your warmth and flair turn ordinary days into celebrations.",
+    strengths: ["抜群の明るさ", "高い表現力", "人を楽しませる力"],
+    compatible: ["ISTJ", "ISFJ"],
+    gblTeam: {
+      tag: "スーパーリーグ・メガ版（爆勝ちパ#14）",
+      tagEn: "Great League: Mega Edition (#14)",
+      synergyJa: "エレブー初手の電撃奇襲から入り、苦手な地面はチルタリスが、岩や炎はシャドウヌオーがフォロー。水・飛行・毒環境を爽快に吹き飛ばすエンタメ構築。",
+      synergyEn: "Electabuzz kicks off with electric surprise while Altaria handles Ground and Shadow Quagsire covers Rock and Fire.",
+      members: [
+        { role: "lead", roleJa: "初手", roleEn: "Lead", id: 125, nameJa: "エレブー", nameEn: "Electabuzz" },
+        { role: "swap", roleJa: "引先", roleEn: "Safe Swap", id: 195, nameJa: "ヌオー", nameEn: "Shadow Quagsire", isShadow: true },
+        { role: "closer", roleJa: "ラスイチ", roleEn: "Closer", id: 334, nameJa: "チルタリス", nameEn: "Altaria" }
+      ]
+    },
+    partners: [
+      { id: 25, nameJa: "ピカチュウ", nameEn: "Pikachu", pref: [90, 82, 86, 84], reasonJa: "圧倒的な親しみやすさとエネルギーで、一瞬にしてみんなの心を掴む主役。", reasonEn: "Unstoppable charm and energy that wins every heart instantly." },
+      { id: 39, nameJa: "プリン", nameEn: "Jigglypuff", pref: [84, 72, 92, 78], reasonJa: "歌って表現することが大好きで、スポットライトが似合う愛嬌たっぷりな相棒。", reasonEn: "Loves performing and steals the spotlight with adorable flair." },
+      { id: 730, nameJa: "アシレーヌ", nameEn: "Primarina", pref: [76, 78, 94, 72], reasonJa: "華やかなステージで観客を魅了する、生粋のエンターテイナー。", reasonEn: "Captivates crowds effortlessly with dazzling stage presence." },
+      { id: 272, nameJa: "ルンパッパ", nameEn: "Ludicolo", pref: [94, 88, 82, 92], reasonJa: "音楽が鳴れば即ダンス！楽しい空気を全身で作り出す陽気な相棒。", reasonEn: "Turns any ordinary spot into an instant festival of smiles." },
+      { id: 849, nameJa: "ストリンダー", nameEn: "Toxtricity", pref: [88, 84, 68, 90], reasonJa: "自分らしい音とテンションで観客を熱くするカリスマ的パフォーマー。", reasonEn: "Electrifies the crowd with bold, unfiltered rockstar energy." },
+      { id: 914, nameJa: "ウェーニバル", nameEn: "Quaquaval", pref: [92, 90, 74, 86], reasonJa: "情熱的なステップと華麗な動きで視線を独り占めするダンサー型。", reasonEn: "Steals every eye with vibrant, nonstop carnival rhythm." },
+      { id: 701, nameJa: "ルチャブル", nameEn: "Hawlucha", pref: [82, 92, 70, 80], reasonJa: "決めポーズも魅せ方も完璧にこなす、サービス精神満点のスター。", reasonEn: "Loves stylish showmanship and unforgettable big moments." },
+      { id: 939, nameJa: "ハラバリー", nameEn: "Bellibolt", pref: [78, 66, 80, 88], reasonJa: "弾むような愛嬌とマイペースな明るさでみんなを笑顔にする人気者。", reasonEn: "Bouncy, lovable star who keeps the whole vibe sparkling." },
+      { id: 648, nameJa: "メロエッタ", nameEn: "Meloetta", pref: [66, 76, 88, 66], reasonJa: "歌とダンスで人の心にそっと寄り添い、温かな余韻を届ける歌姫。", reasonEn: "Touches hearts effortlessly through graceful song and motion." },
+      { id: 911, nameJa: "ラウドボーン", nameEn: "Skeledirge", pref: [62, 64, 76, 62], reasonJa: "力強い歌声と安心感で周囲を包み込む、自然体のムードメーカー。", reasonEn: "Warms every crowd with soulful voice and steady charm." }
+    ]
+  }
+};
