@@ -4,12 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>推しポケモン MBTI鏡 / Pokemon MBTI Mirror</title>
-  <meta name="description" content="ポケモン世界の20問に答えて16タイプを診断！相棒ポケモン3匹の自動選出に加え、今のGBL環境に合わせたオススメ構築（初手・引先・ラスイチ）も表示。" />
+  <meta name="description" content="ポケモンGOのリアルな20問に答えて16タイプを診断！相棒ポケモン3匹の自動選出に加え、今のGBL環境に合わせたオススメ構築（初手・引先・ラスイチ）も表示。" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="推しポケモン MBTI鏡 / Pokemon MBTI Mirror" />
   <meta property="og:description" content="20の質問で16タイプ診断＋相棒ポケモン＆GBLオススメ3体パーティを提案。PNG保存・Xシェア対応。" />
   <meta name="twitter:card" content="summary" />
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
   <main class="app-shell">
@@ -31,11 +31,11 @@
             <div class="mirror-emblem" aria-hidden="true">🪞</div>
 
             <p class="description">
-              ポケモン世界の20の質問に答えるだけで、<br />
+              ポケモンGOのリアルな20の質問に答えるだけで、<br />
               あなたの性格タイプ（16タイプ）・相棒ポケモン3匹・<br />
               さらに今のGBL環境に合った<strong>オススメ3体パーティ</strong>を映し出します。
               <span class="en-sub">
-                Answer 20 Pokémon-world questions to reveal your 16-type profile, 3 matched partners, and a current GBL Great League team!
+                Answer 20 everyday Pokémon GO questions to reveal your 16-type profile, 3 matched partners, and a current GBL Great League team!
               </span>
             </p>
 
@@ -230,6 +230,23 @@
       Artwork: PokéAPI
     </footer>
   </main>
+
+  <!-- 一時デバッグ用（原因が判明・修正できたらこの <script>...</script> ブロックは削除） -->
+  <script>
+  window.addEventListener("error", function (e) {
+    if (e.target && e.target.tagName === "SCRIPT") {
+      alert("スクリプト読込失敗: " + (e.target.src || "").split("/").pop());
+      return;
+    }
+    if (e.message) {
+      alert(
+        "エラー: " + e.message +
+        "\nファイル: " + (e.filename ? e.filename.split("/").pop() : "不明") +
+        " / 行: " + (e.lineno || 0)
+      );
+    }
+  }, true);
+  </script>
 
   <script src="data.js?v=6"></script>
   <script src="app.js?v=6"></script>
