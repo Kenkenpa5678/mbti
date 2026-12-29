@@ -4,25 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>推しポケモン MBTI鏡 / Pokemon MBTI Mirror</title>
-  <meta name="description" content="20問に答えるだけで16タイプとあなたに相応しい相棒ポケモンを診断！日英バイリンガル対応のMBTI風ポケモン診断アプリ。" />
+  <meta name="description" content="20問に答えるだけで16タイプとあなたに相応しい相棒ポケモンを診断！各タイプ10匹候補からピッタリの3匹を自動選出するバイリンガル診断アプリ。" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="推しポケモン MBTI鏡 / Pokemon MBTI Mirror" />
-  <meta property="og:description" content="20の質問で16タイプ診断＋相棒ポケモンを表示。結果カードPNG保存・Xシェア対応。" />
+  <meta property="og:description" content="20の質問で16タイプ診断＋160匹候補から相棒ポケモン3匹を自動選出。結果カードPNG保存・Xシェア対応。" />
   <meta name="twitter:card" content="summary" />
-  <link rel="stylesheet" href="style.css?v=1" />
+  <link rel="stylesheet" href="style.css?v=2" />
 </head>
 <body>
   <main class="app-shell">
     <div class="mirror-assembly">
       <section class="mirror-frame" aria-label="Pokemon MBTI Mirror">
-        <!-- ヘッダー帯（Flex配置で留め具と文字が重ならない構造） -->
         <header class="mirror-top-band">
           <span class="band-kicker">16-TYPE PERSONALITY DIAGNOSTIC</span>
           <div class="pokeball-clasp" aria-hidden="true"></div>
         </header>
 
         <div class="mirror-inner">
-          <!-- 1. トップ画面 -->
+          <!-- 1. トップ画面（診断前は16タイプ・相棒一覧を非表示） -->
           <div id="screen-start" class="screen active">
             <h1 class="app-title">
               推しポケモン MBTI鏡
@@ -34,26 +33,26 @@
             <p class="description">
               20の質問に答えるだけで、<br />
               あなたの性格タイプ（16タイプ）と<br />
-              相棒にぴったりのポケモンを映し出します。
+              相棒にぴったりのポケモン3匹を映し出します。
               <span class="en-sub">
-                Answer 20 quick questions to reveal your 16-type personality and destined Pokémon partner!
+                Answer 20 quick questions to reveal your personality type and 3 Pokémon partners matched to your profile!
               </span>
             </p>
 
             <div class="start-meta-pills">
               <span class="meta-pill">全20問 / 約2分</span>
-              <span class="meta-pill">16タイプ × 48匹</span>
+              <span class="meta-pill">各タイプ10匹から3匹選出</span>
               <span class="meta-pill">日英対応 / PNG保存</span>
             </div>
+
+            <p class="secret-note">
+              🔒 どのタイプにどの相棒がいるかは診断後のお楽しみ！
+              <span class="en-sub">Partner lineups are hidden until you finish the test.</span>
+            </p>
 
             <button id="btn-start" class="btn-primary" type="button">
               診断をはじめる
               <span class="btn-en">Start the Test</span>
-            </button>
-
-            <button id="btn-directory-from-start" class="btn-ghost" type="button">
-              全16タイプと相棒一覧を見る
-              <span class="btn-en">Browse All 16 Types</span>
             </button>
           </div>
 
@@ -107,7 +106,8 @@
             </div>
 
             <div class="partner-card">
-              <p class="partner-label">あなたに相応しい相棒ポケモン / Your Partner Pokémon</p>
+              <p class="partner-label">あなたにピッタリの相棒ポケモン / Auto-Matched Partner</p>
+              <span id="result-pick-badge" class="pick-badge">10匹中・選出 #1 / 3（シンクロ率 95%）</span>
 
               <div class="result-art-frame">
                 <img id="result-art-img" src="" alt="" crossorigin="anonymous" />
@@ -120,9 +120,15 @@
               <p id="result-partner-reason-en" class="partner-reason-en">---</p>
 
               <div class="partner-switch-row">
-                <button id="btn-cycle-partner" class="btn-chip" type="button">
-                  別の相棒も見る / Next Match
-                </button>
+                <div id="partner-tabs" class="partner-tabs" role="tablist" aria-label="Selected 3 partners"></div>
+                <div class="partner-btn-group">
+                  <button id="btn-cycle-partner" class="btn-chip" type="button">
+                    次の選出ポケモンへ / Next (1/3)
+                  </button>
+                  <button id="btn-shuffle-dir" class="btn-chip btn-chip-sub hidden" type="button">
+                    別の3匹を再選出 / Shuffle 3
+                  </button>
+                </div>
                 <div id="partner-dots" class="partner-dots" aria-hidden="true"></div>
               </div>
             </div>
@@ -146,6 +152,10 @@
             </div>
 
             <div class="result-actions">
+              <button id="btn-back-to-my-result" class="btn-secondary hidden" type="button">
+                自分の診断結果に戻る
+                <span class="btn-en">Back to My Result</span>
+              </button>
               <button id="btn-share" class="btn-share" type="button">
                 X（Twitter）で結果をシェア
                 <span class="btn-en">Share Result on X</span>
@@ -155,8 +165,8 @@
                 <span class="btn-en">Save Result Card as PNG</span>
               </button>
               <button id="btn-open-directory" class="btn-secondary" type="button">
-                全16タイプ一覧を見る
-                <span class="btn-en">Browse All 16 Types</span>
+                全16タイプ一覧を見る（解放済）
+                <span class="btn-en">Browse All 16 Types (Unlocked)</span>
               </button>
               <button id="btn-retry" class="btn-ghost" type="button">
                 もう一度診断する
@@ -164,7 +174,6 @@
               </button>
             </div>
 
-            <!-- PNGプレビュー（スマホ・X内ブラウザの長押し保存用） -->
             <div id="saved-image-preview" class="saved-preview hidden">
               <p class="saved-preview-msg">
                 画像を生成しました！長押し（PCは右クリック）でも保存できます
@@ -177,25 +186,24 @@
             </div>
           </div>
 
-          <!-- 5. 全16タイプ一覧画面 -->
+          <!-- 5. 全16タイプ一覧画面（診断完了後に解放） -->
           <div id="screen-directory" class="screen">
             <h2 class="directory-title">
-              全16タイプ × 相棒一覧
-              <span class="en-sub">All 16 Types &amp; Partner Pokémon</span>
+              全16タイプ × 相棒候補一覧
+              <span class="en-sub">All 16 Types (10 Candidates Each)</span>
             </h2>
             <p class="directory-note">
-              カードをタップすると詳細結果が開きます。
-              <span class="en-sub">Tap any card to view its full profile.</span>
+              各タイプをタップすると、候補10匹から3匹がピックアップ表示されます。
+              <span class="en-sub">Tap any type to preview 3 picks from its 10 candidates.</span>
             </p>
             <div id="directory-grid" class="directory-grid"></div>
             <button id="btn-back-from-directory" class="btn-ghost" type="button" style="margin-top:14px;">
-              もどる / Back
+              結果画面へもどる / Back to Result
             </button>
           </div>
         </div>
       </section>
 
-      <!-- 木製スタンド -->
       <div class="mirror-stand-neck" aria-hidden="true"></div>
       <div class="mirror-stand-base" aria-hidden="true"></div>
     </div>
@@ -206,7 +214,7 @@
     </footer>
   </main>
 
-  <script src="data.js?v=1"></script>
-  <script src="app.js?v=1"></script>
+  <script src="data.js?v=2"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
