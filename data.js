@@ -15,107 +15,107 @@ const AXES_META = [
   { key: "JP", left: "J", leftJa: "判断型", leftEn: "Judging", right: "P", rightJa: "知覚型", rightEn: "Prospecting", color: "#6a5599" }
 ];
 
-// 全20問（ポケモン世界観・各軸5問・日英併記）
+// 全20問（現実的なポケモンGOあるある・各軸5問・日英併記）
 const MBTI_QUESTIONS = [
   {
     id: "q1", axis: "EI", dir: "E",
-    text: "コミュニティ・デイの広場やポケモンセンターでは、周りのトレーナーに自分から声をかけて交流する方だ。",
-    textEn: "At a Community Day plaza or Pokémon Center, I happily strike up chats with fellow Trainers."
+    text: "コミュニティ・デイやレイド会場で、見知らぬトレーナーとも自然と挨拶や情報交換をしてしまう。",
+    textEn: "At Community Days or raid spots, I easily greet and chat with fellow Trainers I've never met."
   },
   {
     id: "q2", axis: "SN", dir: "S",
-    text: "バトルのパーティを組むとき、理想のコンボよりタイプ相性や耐久など確かな実数値・実績を重視する。",
-    textEn: "When building a battle team, I trust solid stats, type charts, and proven results over wild combo ideas."
+    text: "ポケモンを育てるときは、見た目や雰囲気よりも個体値・CP・実際の使い勝手など確かな数字を重視する。",
+    textEn: "When powering up Pokémon, I rely on concrete stats like IVs, CP, and proven performance over vibe."
   },
   {
     id: "q3", axis: "TF", dir: "T",
-    text: "GBLのパーティを見直すとき、「推しへの愛」より環境への勝率や役割の合理性を優先して入れ替える。",
-    textEn: "When adjusting a GBL team, I prioritize meta win-rates and logical role balance over favorites."
+    text: "ボックスがいっぱいになったら、思い出や愛着より「個体値が低いか・重複しているか」を基準に博士へ送る。",
+    textEn: "When my storage is full, I transfer based on IVs and duplicates rather than sentimental memories."
   },
   {
     id: "q4", axis: "JP", dir: "J",
-    text: "新しい地方へ旅立つ前やイベント前は、持ち物・ルート・育成計画をきっちり決めて出発する。",
-    textEn: "Before starting a new region or big event, I carefully plan items, routes, and training goals."
+    text: "大型イベントやコミュニティ・デイの前日は、ボール確保・ボックスの空き・回るルートをきっちり準備する。",
+    textEn: "Before a big event or Community Day, I carefully prep balls, storage space, and my walking route."
   },
   {
     id: "q5", axis: "EI", dir: "I",
-    text: "長いレイドやイベントの後は、ポケモンキャンプで相棒とふたり静かに過ごすと元気が回復する。",
-    textEn: "After a busy event or raid day, relaxing quietly at camp with my partner recharges my energy."
+    text: "イベントでみんなと歩いた後は、ひとりで静かにポケ活しながらタマゴを割ったり整理したりすると回復する。",
+    textEn: "After playing with a group, walking solo to hatch eggs and tidy up my storage recharges me."
   },
   {
     id: "q6", axis: "SN", dir: "N",
-    text: "まだ見ぬメガシンカや新技を想像して、「もしこう使えたら面白そう！」と未来の戦略を描くのが好きだ。",
-    textEn: "I love imagining future Mega Evolutions or new moves and dreaming up \"what if\" strategies."
+    text: "まだ実装されていない色違いや地方イベントを想像して、「次に来たらこう楽しもう」と考えるのが好きだ。",
+    textEn: "I love imagining upcoming Pokémon debuts or future GO events and dreaming up how fun they'll be."
   },
   {
     id: "q7", axis: "TF", dir: "F",
-    text: "ポケモンがジム戦やGBLで負けてしまったとき、敗因の分析より先に「よく頑張ったね」と労いたくなる。",
-    textEn: "When my Pokémon loses a battle, I want to cheer them up before analyzing what went wrong."
+    text: "個体値が低かったり実用性が薄かったりしても、色違いや初めて捕まえた子、旅の思い出の子は手放せない。",
+    textEn: "Even with low IVs, I can't let go of shinies, first catches, or Pokémon tied to special memories."
   },
   {
     id: "q8", axis: "JP", dir: "P",
-    text: "旅の途中で気になる影や珍しいポケモンを見つけたら、予定ルートを外れてでも追いかける方だ。",
-    textEn: "If I spot a rare silhouette off-path, I gladly ditch my itinerary to chase the surprise."
+    text: "ポケ活中に「近くに珍しいポケモン」や気になるポケストップを見つけたら、予定ルートを外れてでも寄り道する。",
+    textEn: "If a rare spawn or cool PokéStop pops up nearby, I gladly stray off my route to check it out."
   },
   {
     id: "q9", axis: "EI", dir: "E",
-    text: "みんなで集まるレイドバトルやGOフェスのようなにぎやかな会場にいると、自然とテンションが上がる。",
-    textEn: "Big group raids and bustling festivals like GO Fest naturally energize me."
+    text: "フレンドと通話したり一緒に歩いたりしながらプレイする方が、一人よりずっとテンションが上がる。",
+    textEn: "Playing together with friends in person or on a call boosts my energy far more than playing solo."
   },
   {
     id: "q10", axis: "SN", dir: "S",
-    text: "新しいカップやルールを覚えるときは、全体の雰囲気より「おすすめ技・立ち回り手順」を具体的に知りたい。",
-    textEn: "When learning a new cup, I want concrete movesets and step-by-step plays rather than vague concepts."
+    text: "新しいイベントが始まったら、全体のテーマより「何時から何時まで・何が湧くか」を具体的にチェックする。",
+    textEn: "When a new event starts, I check the exact hours, spawns, and bonuses before reading the theme."
   },
   {
     id: "q11", axis: "TF", dir: "T",
-    text: "フレンドからパーティ相談をされたら、気を遣うより率直に弱点や改善点を伝えるのが本当の優しさだと思う。",
-    textEn: "When a friend asks for team feedback, pointing out weak spots honestly is the best help I can give."
+    text: "レイドバトルで惜しくも時間切れになったとき、悔しさを言い合うより「どの対策ポケモンに替えるか」が先に頭に浮かぶ。",
+    textEn: "When a raid times out narrowly, I immediately think about which counters to swap in rather than venting or cheering everyone up."
   },
   {
     id: "q12", axis: "JP", dir: "J",
-    text: "リーグの切り替えやボックス整理は、ギリギリに慌てるより前もって終わらせておきたい。",
-    textEn: "I like organizing my Pokémon storage and preparing teams well before a new league begins."
+    text: "タイムチャレンジや毎日のギフト送信・リサーチは、期限ギリギリではなく余裕を持って消化しておきたい。",
+    textEn: "I prefer finishing Timed Research, daily spins, and gifts well before the deadline rather than last minute."
   },
   {
     id: "q13", axis: "EI", dir: "I",
-    text: "勝負の一手や大事な交代を決めるときは、誰かに相談するより頭の中でじっくり考えてから動きたい。",
-    textEn: "Before making a big battle swap or call, I prefer thinking it through quietly in my own head."
+    text: "イベントの参加予定やどのポケモンを狙うかは、人に話す前にまず自分だけでじっくり決めたい。",
+    textEn: "I like deciding my event plans and target Pokémon quietly on my own before sharing them with others."
   },
   {
     id: "q14", axis: "SN", dir: "N",
-    text: "図鑑を眺めていると、数値や生態データより「この子の背景にある物語やロマン」に惹かれやすい。",
-    textEn: "When browsing the Pokédex, the hidden lore and story behind a Pokémon grab me more than numbers."
+    text: "海外や遠い場所から届いたポストカードを見ると、「どんな街なんだろう」と気になって拡大したり調べたりすることがある。",
+    textEn: "When I get a Postcard from far away or overseas, I sometimes zoom in or look up what the place is like."
   },
   {
     id: "q15", axis: "TF", dir: "F",
-    text: "どのイベントや交換をするか決めるとき、お得さだけでなく「一緒に遊ぶみんなが楽しめるか」を大切にする。",
-    textEn: "When choosing raids or trades, making sure everyone has fun matters as much as efficiency."
+    text: "自分にはもう不要なレイドでも、フレンドから招待が来たり人数が少なそうだったりすると「手伝おう」と入ってしまうことがある。",
+    textEn: "Even if I don't need the raid boss anymore, I'll often join anyway when a friend invites me or the lobby looks short on players."
   },
   {
     id: "q16", axis: "JP", dir: "P",
-    text: "対戦で想定外の初手やマイナー構築が飛んできても、焦るより「面白そう！」と燃えることが多い。",
-    textEn: "Facing an unexpected spicy lead or surprise team excites me instead of stressing me out."
+    text: "天気の急変や予想外のレイド出現などのハプニングも、「せっかくだし行ってみよう！」と流れで楽しめる。",
+    textEn: "Sudden weather boosts or surprise raids feel fun to roll with instead of throwing off my day."
   },
   {
     id: "q17", axis: "EI", dir: "E",
-    text: "連敗して悩んだときは、一人で反省するより仲間と話しながらパーティの答えを見つけたい。",
-    textEn: "After a losing streak, talking things over with fellow Trainers helps me bounce back fastest."
+    text: "色違いが出たときや図鑑が埋まったときは、すぐフレンドやSNSで誰かと喜びを共有したくなる。",
+    textEn: "When I catch a shiny or fill a Pokédex entry, I want to share the excitement with friends or online right away."
   },
   {
     id: "q18", axis: "SN", dir: "S",
-    text: "ランク上げの本番では、まだ試されていない奇策パより、世界ランカー実績のある王道パーティを選びやすい。",
-    textEn: "When climbing ranks, I trust proven top-ranker teams over untested experimental picks."
+    text: "ポケ活ルートを選ぶときは、新しい開拓より「ポケストップが多くて歩きやすいいつもの定番コース」を選ぶ。",
+    textEn: "When choosing where to walk, I usually stick to my proven, Stop-dense route over exploring an untested area."
   },
   {
     id: "q19", axis: "TF", dir: "T",
-    text: "シールド管理や交代タイマーなど、無駄のない立ち回りや合理的な戦術に美しさを感じる。",
-    textEn: "Clean shield management, optimal swap timing, and crisp tactical logic genuinely thrill me."
+    text: "しあわせタマゴやほしのかけらの時間を無駄なく使い切るなど、効率的なタスク処理に気持ちよさを感じる。",
+    textEn: "Getting max efficiency out of a Lucky Egg or Star Piece timer feels genuinely satisfying."
   },
   {
     id: "q20", axis: "JP", dir: "J",
-    text: "育成候補が何匹もいると迷い続けるより、早めに軸の1匹を決めて育て切りたい。",
-    textEn: "When juggling multiple candidates, I prefer committing to one core Pokémon early and building it up."
+    text: "相棒リボン付けや育成したい候補が複数いても、迷い続けるより早めに1匹を決めて最後まで育て切りたい。",
+    textEn: "Even with several Best Buddy or power-up candidates, I prefer committing to one and finishing it first."
   }
 ];
 
@@ -607,39 +607,4 @@ const MBTI_TYPES = {
       { id: 260, nameJa: "ラグラージ", nameEn: "Swampert", pref: [66, 88, 82, 68], reasonJa: "荒波の中でも冷静にバランスを取り、着実に前へ進む実力者。", reasonEn: "Stays grounded and adaptable even when conditions shift fast." },
       { id: 130, nameJa: "ギャラドス", nameEn: "Gyarados", pref: [94, 78, 94, 88], reasonJa: "桁違いの勢いと度胸でどんな逆境も吹き飛ばすダイナミック型。", reasonEn: "Surges forward with daring energy and raw momentum." },
       { id: 214, nameJa: "ヘラクロス", nameEn: "Heracross", pref: [64, 68, 70, 64], reasonJa: "裏表なく真っ直ぐぶつかり、楽しむときは全力で楽しむ好漢タイプ。", reasonEn: "Straightforward, cheerful, and loves an honest challenge." },
-      { id: 727, nameJa: "ガオガエン", nameEn: "Incineroar", pref: [90, 70, 78, 72], reasonJa: "会場が沸くほど力を発揮する、度胸とサービス精神あふれる闘士。", reasonEn: "Feeds off crowd energy with bold, thrilling confidence." }
-    ]
-  },
-  ESFP: {
-    group: "SP",
-    titleJa: "エンターテイナー",
-    titleEn: "Entertainer",
-    summaryJa: "「今この瞬間」を全身で楽しみ、周囲へ笑顔を広げる人気者。持ち前の明るさと表現力で、どんな場も華やかに彩ります。",
-    summaryEn: "A vibrant performer who brings joy to the present moment. Your warmth and flair turn ordinary days into celebrations.",
-    strengths: ["抜群の明るさ", "高い表現力", "人を楽しませる力"],
-    compatible: ["ISTJ", "ISFJ"],
-    gblTeam: {
-      tag: "スーパーリーグ・メガ版（爆勝ちパ#14）",
-      tagEn: "Great League: Mega Edition (#14)",
-      synergyJa: "エレブー初手の電撃奇襲から入り、苦手な地面はチルタリスが、岩や炎はシャドウヌオーがフォロー。水・飛行・毒環境を爽快に吹き飛ばすエンタメ構築。",
-      synergyEn: "Electabuzz kicks off with electric surprise while Altaria handles Ground and Shadow Quagsire covers Rock and Fire.",
-      members: [
-        { role: "lead", roleJa: "初手", roleEn: "Lead", id: 125, nameJa: "エレブー", nameEn: "Electabuzz" },
-        { role: "swap", roleJa: "引先", roleEn: "Safe Swap", id: 195, nameJa: "ヌオー", nameEn: "Shadow Quagsire", isShadow: true },
-        { role: "closer", roleJa: "ラスイチ", roleEn: "Closer", id: 334, nameJa: "チルタリス", nameEn: "Altaria" }
-      ]
-    },
-    partners: [
-      { id: 25, nameJa: "ピカチュウ", nameEn: "Pikachu", pref: [90, 82, 86, 84], reasonJa: "圧倒的な親しみやすさとエネルギーで、一瞬にしてみんなの心を掴む主役。", reasonEn: "Unstoppable charm and energy that wins every heart instantly." },
-      { id: 39, nameJa: "プリン", nameEn: "Jigglypuff", pref: [84, 72, 92, 78], reasonJa: "歌って表現することが大好きで、スポットライトが似合う愛嬌たっぷりな相棒。", reasonEn: "Loves performing and steals the spotlight with adorable flair." },
-      { id: 730, nameJa: "アシレーヌ", nameEn: "Primarina", pref: [76, 78, 94, 72], reasonJa: "華やかなステージで観客を魅了する、生粋のエンターテイナー。", reasonEn: "Captivates crowds effortlessly with dazzling stage presence." },
-      { id: 272, nameJa: "ルンパッパ", nameEn: "Ludicolo", pref: [94, 88, 82, 92], reasonJa: "音楽が鳴れば即ダンス！楽しい空気を全身で作り出す陽気な相棒。", reasonEn: "Turns any ordinary spot into an instant festival of smiles." },
-      { id: 849, nameJa: "ストリンダー", nameEn: "Toxtricity", pref: [88, 84, 68, 90], reasonJa: "自分らしい音とテンションで観客を熱くするカリスマ的パフォーマー。", reasonEn: "Electrifies the crowd with bold, unfiltered rockstar energy." },
-      { id: 914, nameJa: "ウェーニバル", nameEn: "Quaquaval", pref: [92, 90, 74, 86], reasonJa: "情熱的なステップと華麗な動きで視線を独り占めするダンサー型。", reasonEn: "Steals every eye with vibrant, nonstop carnival rhythm." },
-      { id: 701, nameJa: "ルチャブル", nameEn: "Hawlucha", pref: [82, 92, 70, 80], reasonJa: "決めポーズも魅せ方も完璧にこなす、サービス精神満点のスター。", reasonEn: "Loves stylish showmanship and unforgettable big moments." },
-      { id: 939, nameJa: "ハラバリー", nameEn: "Bellibolt", pref: [78, 66, 80, 88], reasonJa: "弾むような愛嬌とマイペースな明るさでみんなを笑顔にする人気者。", reasonEn: "Bouncy, lovable star who keeps the whole vibe sparkling." },
-      { id: 648, nameJa: "メロエッタ", nameEn: "Meloetta", pref: [66, 76, 88, 66], reasonJa: "歌とダンスで人の心にそっと寄り添い、温かな余韻を届ける歌姫。", reasonEn: "Touches hearts effortlessly through graceful song and motion." },
-      { id: 911, nameJa: "ラウドボーン", nameEn: "Skeledirge", pref: [62, 64, 76, 62], reasonJa: "力強い歌声と安心感で周囲を包み込む、自然体のムードメーカー。", reasonEn: "Warms every crowd with soulful voice and steady charm." }
-    ]
-  }
-};
+      { id: 727, nameJa: "ガオガエン", nameEn: "Incineroar", pref: [90, 70, 78, 72], reasonJa: "会場が沸くほど力を発揮する、度胸とサービス精神あふれる闘士
